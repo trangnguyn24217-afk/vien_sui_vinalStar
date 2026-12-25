@@ -4,9 +4,17 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+const rootDir = import.meta.dirname;
+
+export default defineConfig(({isSsrBuild}) => {
+  const basePath = process.env.VITE_BASE_PATH || '/';
+
   return {
-    base: '/',
+    base: basePath,
+    build: {
+      // Avoid duplicating public/ static media inside dist-server/ during SSR builds
+      copyPublicDir: !isSsrBuild,
+    },
     plugins: [
       react(),
       tailwindcss(),
@@ -17,11 +25,11 @@ export default defineConfig(() => {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
         closeBundle(error?: Error): void {
-          if (error) {
+          if (error || isSsrBuild) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(rootDir, 'dist');
+          const srcAssets = path.resolve(rootDir, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -31,7 +39,7 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(rootDir, '.'),
       },
     },
     server: {

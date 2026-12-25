@@ -253,39 +253,95 @@ var MEDIA_MANIFEST = {
 		"blurDataUrl": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACQBACdASoYABAAPt1apkyopSOiMAgBEBuJQBOj+AhwBPPpQO7z3iI7Quxy7kAA/uoAB0gIFj0NPiE3W6B9AdfNUbTw3sZIhNPCdYOpiIvuilyl4woh40ga5uR19BlA94HbZk47SCR258UAS7f4lbddvNR2gYMXyv5gOqbB17EwjMyObAO8uRLGJ4dPTfBekblJnegJ9gowsAAA"
 	}
 };
+// src/utils/assetUrl.ts
+var EXTERNAL_PROTOCOL_RE = /^(?:[a-z][a-z\d+\-.]*:|\/\/)/i;
+function getRuntimeBaseUrl() {
+	try {
+		const metaEnv = {
+			"BASE_URL": "/",
+			"DEV": false,
+			"MODE": "production",
+			"PROD": true,
+			"SSR": true
+		};
+		if (metaEnv && typeof metaEnv.BASE_URL === "string" && metaEnv.BASE_URL.length > 0) return metaEnv.BASE_URL;
+	} catch {}
+	return "/";
+}
+/**
+* Resolves a static asset path against Vite's configured BASE_URL so images and videos
+* load reliably on root domains ("/"), subpath hosts ("/vinalstar/"), and relative deploys ("./").
+*/
+function resolveAssetUrl(inputPath, baseUrl) {
+	const trimmed = inputPath.trim();
+	if (!trimmed || EXTERNAL_PROTOCOL_RE.test(trimmed)) return trimmed;
+	const base = (baseUrl ?? getRuntimeBaseUrl()).trim() || "/";
+	const cleanPath = trimmed.replace(/^\/+/, "");
+	if (base === "./" || base === ".") return `./${cleanPath}`;
+	return `${base.endsWith("/") ? base : `${base}/`}${cleanPath}`;
+}
+/**
+* Resolves every candidate URL inside an HTML srcset attribute.
+*/
+function resolveSrcSet(srcSet, baseUrl) {
+	return srcSet.split(",").map((entry) => {
+		const parts = entry.trim().split(/\s+/);
+		if (parts.length === 0 || !parts[0]) return "";
+		const [url, ...descriptors] = parts;
+		const resolved = resolveAssetUrl(url, baseUrl);
+		return descriptors.length > 0 ? `${resolved} ${descriptors.join(" ")}` : resolved;
+	}).filter(Boolean).join(", ");
+}
+/**
+* Multi-stage recovery chain for responsive images:
+* picture (AVIF + WebP) -> webp-direct (no AVIF, responsive WebP) -> src-fallback (single URL) -> failed.
+*/
+function getNextImageFallbackStage(current, hasResponsiveAsset) {
+	if (!hasResponsiveAsset) return "failed";
+	switch (current) {
+		case "picture": return "webp-direct";
+		case "webp-direct": return "src-fallback";
+		case "src-fallback":
+		case "failed": return "failed";
+	}
+}
+/**
+* Picks a layout-safe className for <picture> instead of fragile `display: contents`
+* which can collapse positioned images in older Safari / mobile in-app WebViews.
+*/
+function getPictureWrapperClass(imgClassName) {
+	if (imgClassName.trim().split(/\s+/).filter(Boolean).includes("absolute")) return "absolute inset-0 block w-full h-full";
+	return "block w-full h-full";
+}
 // src/constants/assets.ts
-var assetUrl = (relativePath) => {
-	return `/${relativePath.replace(/^\/+/, "")}`;
-};
+var assetUrl = (relativePath) => resolveAssetUrl(relativePath);
 var VINALSTAR_IMAGES = {
 	logo: assetUrl("images/vinalstar-logo.webp"),
 	logoDark: assetUrl("images/vinalstar-logo.webp"),
 	ogImage: assetUrl("images/og-vinalstar.jpg"),
-	heroDesktop: MEDIA_MANIFEST.heroDesktop.src,
-	heroMobile: MEDIA_MANIFEST.heroMobile.src,
-	tubeNoBg: MEDIA_MANIFEST.productStudio.src,
+	heroDesktop: assetUrl(MEDIA_MANIFEST.heroDesktop.src),
+	heroMobile: assetUrl(MEDIA_MANIFEST.heroMobile.src),
+	tubeNoBg: assetUrl(MEDIA_MANIFEST.productStudio.src),
 	dissolveScrollVideo: assetUrl("media/vinalstar-dissolve-scroll.mp4"),
-	videoDemo: assetUrl("media/vinalstar-demo.mp4"),
 	videoPoster: assetUrl("images/video-poster.webp"),
-	macroTablet: MEDIA_MANIFEST.macroTablet.src,
-	macroBubbles: MEDIA_MANIFEST.macroBubbles.src,
-	macroDroplets: MEDIA_MANIFEST.macroDroplets.src,
-	macroDissolve: MEDIA_MANIFEST.macroBubbles.src,
-	splitWindshield: MEDIA_MANIFEST.contextWindshield.src,
-	rainBeading: MEDIA_MANIFEST.contextWindshield.src,
-	mountainRain: MEDIA_MANIFEST.contextRainPass.src,
-	dustyRoad: MEDIA_MANIFEST.contextDustyRoad.src,
-	sunGlare: MEDIA_MANIFEST.contextSunGlare.src,
-	useKinhLai: MEDIA_MANIFEST.contextWindshield.src,
-	useCuaSoGuong: MEDIA_MANIFEST.contextWindowMirror.src,
-	useBotSach: MEDIA_MANIFEST.contextFoam.src,
-	useCanGat: MEDIA_MANIFEST.contextWiper.src,
-	useDenPha: assetUrl("images/uses/05-den-pha.webp"),
-	step1: MEDIA_MANIFEST.step1.src,
-	step2: MEDIA_MANIFEST.step2.src,
-	step3: MEDIA_MANIFEST.step3.src,
-	beforeAfterBefore: MEDIA_MANIFEST.beforePhoto.src,
-	beforeAfterAfter: MEDIA_MANIFEST.afterPhoto.src
+	macroTablet: assetUrl(MEDIA_MANIFEST.macroTablet.src),
+	macroBubbles: assetUrl(MEDIA_MANIFEST.macroBubbles.src),
+	macroDroplets: assetUrl(MEDIA_MANIFEST.macroDroplets.src),
+	macroDissolve: assetUrl(MEDIA_MANIFEST.macroBubbles.src),
+	splitWindshield: assetUrl(MEDIA_MANIFEST.contextWindshield.src),
+	rainBeading: assetUrl(MEDIA_MANIFEST.contextWindshield.src),
+	mountainRain: assetUrl(MEDIA_MANIFEST.contextRainPass.src),
+	dustyRoad: assetUrl(MEDIA_MANIFEST.contextDustyRoad.src),
+	sunGlare: assetUrl(MEDIA_MANIFEST.contextSunGlare.src),
+	useKinhLai: assetUrl(MEDIA_MANIFEST.contextWindshield.src),
+	useCuaSoGuong: assetUrl(MEDIA_MANIFEST.contextWindowMirror.src),
+	useBotSach: assetUrl(MEDIA_MANIFEST.contextFoam.src),
+	useCanGat: assetUrl(MEDIA_MANIFEST.contextWiper.src),
+	step1: assetUrl(MEDIA_MANIFEST.step1.src),
+	step2: assetUrl(MEDIA_MANIFEST.step2.src),
+	step3: assetUrl(MEDIA_MANIFEST.step3.src),
+	beforeAfterBefore: assetUrl(MEDIA_MANIFEST.beforePhoto.src),
+	beforeAfterAfter: assetUrl(MEDIA_MANIFEST.afterPhoto.src)
 };
 // src/hooks/useFadeInOnScroll.ts
 /**
@@ -329,16 +385,34 @@ function useFadeInOnScroll() {
 }
 // src/components/ResilientImage.tsx
 var ResilientImage = ({ src, asset, mobileAsset, sizes = "(max-width: 767px) 100vw, 1200px", priority = false, tone = "editorial", alt = "", className = "", width, height, loading, decoding, fetchPriority, fallbackLabel, style, ...rest }) => {
-	const [failed, setFailed] = useState(false);
+	const hasResponsiveAsset = Boolean(asset || mobileAsset);
+	const [stage, setStage] = useState(hasResponsiveAsset ? "picture" : "src-fallback");
 	const [loaded, setLoaded] = useState(priority);
-	const resolvedSrc = asset?.src ?? src;
-	const resolvedWidth = width ?? asset?.width;
-	const resolvedHeight = height ?? asset?.height;
+	const imgRef = useRef(null);
+	const rawSrc = asset?.src ?? mobileAsset?.src ?? src;
+	const resolvedSrc = rawSrc ? resolveAssetUrl(rawSrc) : void 0;
+	const resolvedWidth = width ?? asset?.width ?? mobileAsset?.width;
+	const resolvedHeight = height ?? asset?.height ?? mobileAsset?.height;
 	const resolvedLoading = priority ? "eager" : loading ?? "lazy";
 	const resolvedDecoding = priority ? "sync" : decoding ?? "async";
 	const resolvedFetchPriority = priority ? "high" : fetchPriority;
 	const toneClass = tone === "editorial" ? "vinal-photo-grade" : tone === "product" ? "vinal-product-grade" : "";
-	if (failed || !resolvedSrc) return /* @__PURE__ */ jsx("div", {
+	const advanceFallback = () => {
+		setStage((prev) => getNextImageFallbackStage(prev, hasResponsiveAsset));
+	};
+	useEffect(() => {
+		const img = imgRef.current;
+		if (!img) return;
+		if (img.complete) {
+			if (img.naturalWidth > 0) setLoaded(true);
+			else setStage((prev) => getNextImageFallbackStage(prev, hasResponsiveAsset));
+		}
+	}, [
+		stage,
+		hasResponsiveAsset,
+		resolvedSrc
+	]);
+	if (stage === "failed" || !resolvedSrc) return /* @__PURE__ */ jsx("div", {
 		role: "img",
 		"aria-label": alt || fallbackLabel || "VINALSTAR",
 		className: `flex items-center justify-center bg-[#0D1926] text-white/75 p-6 text-center ${className}`,
@@ -353,7 +427,26 @@ var ResilientImage = ({ src, asset, mobileAsset, sizes = "(max-width: 767px) 100
 		backgroundPosition: "center",
 		...style
 	} : style;
-	const imgElement = /* @__PURE__ */ jsx("img", {
+	const pictureImgClassName = stage === "picture" && className.includes("absolute") ? `${toneClass} ${className.replace(/\babsolute\b/g, "").trim()}`.trim() : `${toneClass} ${className}`.trim();
+	if (stage === "webp-direct" && asset) return /* @__PURE__ */ jsx("img", {
+		ref: imgRef,
+		src: resolvedSrc,
+		srcSet: resolveSrcSet(asset.webpSrcSet),
+		sizes,
+		alt,
+		width: resolvedWidth,
+		height: resolvedHeight,
+		loading: resolvedLoading,
+		decoding: resolvedDecoding,
+		fetchPriority: resolvedFetchPriority,
+		onLoad: () => setLoaded(true),
+		onError: advanceFallback,
+		style: blurStyle,
+		className: `${toneClass} ${className}`.trim(),
+		...rest
+	});
+	if (stage === "src-fallback" || !hasResponsiveAsset) return /* @__PURE__ */ jsx("img", {
+		ref: imgRef,
 		src: resolvedSrc,
 		alt,
 		width: resolvedWidth,
@@ -361,38 +454,50 @@ var ResilientImage = ({ src, asset, mobileAsset, sizes = "(max-width: 767px) 100
 		loading: resolvedLoading,
 		decoding: resolvedDecoding,
 		fetchPriority: resolvedFetchPriority,
-		referrerPolicy: "no-referrer",
 		onLoad: () => setLoaded(true),
-		onError: () => setFailed(true),
+		onError: advanceFallback,
 		style: blurStyle,
 		className: `${toneClass} ${className}`.trim(),
 		...rest
 	});
-	if (!asset && !mobileAsset) return imgElement;
 	return /* @__PURE__ */ jsxs("picture", {
-		className: "contents",
+		className: getPictureWrapperClass(className),
 		children: [
 			mobileAsset && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("source", {
 				media: "(max-width: 767px)",
 				type: "image/avif",
-				srcSet: mobileAsset.avifSrcSet,
+				srcSet: resolveSrcSet(mobileAsset.avifSrcSet),
 				sizes: "100vw"
 			}), /* @__PURE__ */ jsx("source", {
 				media: "(max-width: 767px)",
 				type: "image/webp",
-				srcSet: mobileAsset.webpSrcSet,
+				srcSet: resolveSrcSet(mobileAsset.webpSrcSet),
 				sizes: "100vw"
 			})] }),
 			asset && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("source", {
 				type: "image/avif",
-				srcSet: asset.avifSrcSet,
+				srcSet: resolveSrcSet(asset.avifSrcSet),
 				sizes
 			}), /* @__PURE__ */ jsx("source", {
 				type: "image/webp",
-				srcSet: asset.webpSrcSet,
+				srcSet: resolveSrcSet(asset.webpSrcSet),
 				sizes
 			})] }),
-			imgElement
+			/* @__PURE__ */ jsx("img", {
+				ref: imgRef,
+				src: resolvedSrc,
+				alt,
+				width: resolvedWidth,
+				height: resolvedHeight,
+				loading: resolvedLoading,
+				decoding: resolvedDecoding,
+				fetchPriority: resolvedFetchPriority,
+				onLoad: () => setLoaded(true),
+				onError: advanceFallback,
+				style: blurStyle,
+				className: pictureImgClassName,
+				...rest
+			})
 		]
 	});
 };

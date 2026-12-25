@@ -1,5 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { ResponsiveImageAsset } from '../constants/mediaManifest';
+import {
+  getNextImageFallbackStage,
+  getPictureWrapperClass,
+  resolveAssetUrl,
+  resolveSrcSet,
+  type ImageRenderStage,
+} from '../utils/assetUrl';
 
 interface ResilientImageProps
   extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, 'src'> {
@@ -30,12 +37,17 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   style,
   ...rest
 }) => {
-  const [failed, setFailed] = useState(false);
+  const hasResponsiveAsset = Boolean(asset || mobileAsset);
+  const [stage, setStage] = useState<ImageRenderStage>(
+    hasResponsiveAsset ? 'picture' : 'src-fallback'
+  );
   const [loaded, setLoaded] = useState(priority);
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
-  const resolvedSrc = asset?.src ?? src;
-  const resolvedWidth = width ?? asset?.width;
-  const resolvedHeight = height ?? asset?.height;
+  const rawSrc = asset?.src ?? mobileAsset?.src ?? src;
+  const resolvedSrc = rawSrc ? resolveAssetUrl(rawSrc) : undefined;
+  const resolvedWidth = width ?? asset?.width ?? mobileAsset?.width;
+  const resolvedHeight = height ?? asset?.height ?? mobileAsset?.height;
   const resolvedLoading = priority ? 'eager' : (loading ?? 'lazy');
   const resolvedDecoding = priority ? 'sync' : (decoding ?? 'async');
   const resolvedFetchPriority = priority ? 'high' : fetchPriority;
@@ -47,7 +59,25 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
         ? 'vinal-product-grade'
         : '';
 
-  if (failed || !resolvedSrc) {
+  const advanceFallback = () => {
+    setStage((prev) => getNextImageFallbackStage(prev, hasResponsiveAsset));
+  };
+
+  // Recover automatically if an SSR-rendered image failed before React hydrated
+  // (for example, if a CDN or server served .avif with a wrong MIME type).
+  useEffect(() => {
+    const img = imgRef.current;
+    if (!img) return;
+    if (img.complete) {
+      if (img.naturalWidth > 0) {
+        setLoaded(true);
+      } else {
+        setStage((prev) => getNextImageFallbackStage(prev, hasResponsiveAsset));
+      }
+    }
+  }, [stage, hasResponsiveAsset, resolvedSrc]);
+
+  if (stage === 'failed' || !resolvedSrc) {
     return (
       <div
         role="img"
@@ -71,42 +101,67 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
         }
       : style;
 
-  const imgElement = (
-    <img
-      src={resolvedSrc}
-      alt={alt}
-      width={resolvedWidth}
-      height={resolvedHeight}
-      loading={resolvedLoading}
-      decoding={resolvedDecoding}
-      fetchPriority={resolvedFetchPriority}
-      referrerPolicy="no-referrer"
-      onLoad={() => setLoaded(true)}
-      onError={() => setFailed(true)}
-      style={blurStyle}
-      className={`${toneClass} ${className}`.trim()}
-      {...rest}
-    />
-  );
+  const pictureImgClassName =
+    stage === 'picture' && className.includes('absolute')
+      ? `${toneClass} ${className.replace(/\babsolute\b/g, '').trim()}`.trim()
+      : `${toneClass} ${className}`.trim();
 
-  if (!asset && !mobileAsset) {
-    return imgElement;
+  if (stage === 'webp-direct' && asset) {
+    return (
+      <img
+        ref={imgRef}
+        src={resolvedSrc}
+        srcSet={resolveSrcSet(asset.webpSrcSet)}
+        sizes={sizes}
+        alt={alt}
+        width={resolvedWidth}
+        height={resolvedHeight}
+        loading={resolvedLoading}
+        decoding={resolvedDecoding}
+        fetchPriority={resolvedFetchPriority}
+        onLoad={() => setLoaded(true)}
+        onError={advanceFallback}
+        style={blurStyle}
+        className={`${toneClass} ${className}`.trim()}
+        {...rest}
+      />
+    );
+  }
+
+  if (stage === 'src-fallback' || !hasResponsiveAsset) {
+    return (
+      <img
+        ref={imgRef}
+        src={resolvedSrc}
+        alt={alt}
+        width={resolvedWidth}
+        height={resolvedHeight}
+        loading={resolvedLoading}
+        decoding={resolvedDecoding}
+        fetchPriority={resolvedFetchPriority}
+        onLoad={() => setLoaded(true)}
+        onError={advanceFallback}
+        style={blurStyle}
+        className={`${toneClass} ${className}`.trim()}
+        {...rest}
+      />
+    );
   }
 
   return (
-    <picture className="contents">
+    <picture className={getPictureWrapperClass(className)}>
       {mobileAsset && (
         <>
           <source
             media="(max-width: 767px)"
             type="image/avif"
-            srcSet={mobileAsset.avifSrcSet}
+            srcSet={resolveSrcSet(mobileAsset.avifSrcSet)}
             sizes="100vw"
           />
           <source
             media="(max-width: 767px)"
             type="image/webp"
-            srcSet={mobileAsset.webpSrcSet}
+            srcSet={resolveSrcSet(mobileAsset.webpSrcSet)}
             sizes="100vw"
           />
         </>
@@ -115,17 +170,31 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
         <>
           <source
             type="image/avif"
-            srcSet={asset.avifSrcSet}
+            srcSet={resolveSrcSet(asset.avifSrcSet)}
             sizes={sizes}
           />
           <source
             type="image/webp"
-            srcSet={asset.webpSrcSet}
+            srcSet={resolveSrcSet(asset.webpSrcSet)}
             sizes={sizes}
           />
         </>
       )}
-      {imgElement}
+      <img
+        ref={imgRef}
+        src={resolvedSrc}
+        alt={alt}
+        width={resolvedWidth}
+        height={resolvedHeight}
+        loading={resolvedLoading}
+        decoding={resolvedDecoding}
+        fetchPriority={resolvedFetchPriority}
+        onLoad={() => setLoaded(true)}
+        onError={advanceFallback}
+        style={blurStyle}
+        className={pictureImgClassName}
+        {...rest}
+      />
     </picture>
   );
 };

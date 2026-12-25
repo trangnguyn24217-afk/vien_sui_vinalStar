@@ -16,6 +16,12 @@ import {
 } from '../utils/analytics';
 import { MEDIA_MANIFEST } from '../constants/mediaManifest';
 import { computeScrollStoryState } from '../utils/scrollStory';
+import {
+  getNextImageFallbackStage,
+  getPictureWrapperClass,
+  resolveAssetUrl,
+  resolveSrcSet,
+} from '../utils/assetUrl';
 
 test('normalizeRoutePath and isKnownRoute classify home, policy, and 404 paths', () => {
   assert.equal(normalizeRoutePath('/gioi-thieu/'), '/gioi-thieu');
@@ -129,4 +135,27 @@ test('MEDIA_MANIFEST provides Retina 2x/1x AVIF+WebP srcsets, aspect ratios, and
   // Illustrative before/after stays hidden until real photos are provided
   assert.equal(BRAND_CONFIG.mediaReadiness.hasRealBeforeAfterPhotos, false);
 });
+
+test('assetUrl helpers support root, subpath, relative deploys and 3-stage image fallback', () => {
+  assert.equal(resolveAssetUrl('/images/optimized/hero-desktop-2x.webp', '/'), '/images/optimized/hero-desktop-2x.webp');
+  assert.equal(resolveAssetUrl('/images/optimized/hero-desktop-2x.webp', '/vinalstar/'), '/vinalstar/images/optimized/hero-desktop-2x.webp');
+  assert.equal(resolveAssetUrl('/images/optimized/hero-desktop-2x.webp', './'), './images/optimized/hero-desktop-2x.webp');
+  assert.equal(resolveAssetUrl('https://cdn.example.com/a.webp', '/vinalstar/'), 'https://cdn.example.com/a.webp');
+
+  assert.equal(
+    resolveSrcSet('/images/optimized/a-1x.avif 600w, /images/optimized/a-2x.avif 1200w', '/vinalstar/'),
+    '/vinalstar/images/optimized/a-1x.avif 600w, /vinalstar/images/optimized/a-2x.avif 1200w'
+  );
+
+  // Multi-stage AVIF -> WebP -> direct src -> failed recovery chain
+  assert.equal(getNextImageFallbackStage('picture', true), 'webp-direct');
+  assert.equal(getNextImageFallbackStage('webp-direct', true), 'src-fallback');
+  assert.equal(getNextImageFallbackStage('src-fallback', true), 'failed');
+  assert.equal(getNextImageFallbackStage('src-fallback', false), 'failed');
+
+  // Layout-safe <picture> wrapper (never fragile display:contents)
+  assert.equal(getPictureWrapperClass('absolute inset-0 w-full h-full object-cover'), 'absolute inset-0 block w-full h-full');
+  assert.equal(getPictureWrapperClass('w-full h-full object-cover'), 'block w-full h-full');
+});
+
 

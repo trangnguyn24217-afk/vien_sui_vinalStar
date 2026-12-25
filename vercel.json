@@ -1,0 +1,39 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/images/optimized/(.*)\\.avif",
+      "headers": [
+        { "key": "Content-Type", "value": "image/avif" },
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/images/optimized/(.*)\\.webp",
+      "headers": [
+        { "key": "Content-Type", "value": "image/webp" },
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/media/(.*)\\.mp4",
+      "headers": [
+        { "key": "Content-Type", "value": "video/mp4" },
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/gioi-thieu", "destination": "/index.html" },
+    { "source": "/chinh-sach-doi-tra", "destination": "/index.html" },
+    { "source": "/chinh-sach-van-chuyen", "destination": "/index.html" },
+    { "source": "/chinh-sach-bao-mat", "destination": "/index.html" }
+  ]
+}
