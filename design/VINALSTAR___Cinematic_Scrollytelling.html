@@ -1,0 +1,1541 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VINALSTAR — Cinematic Automotive Scrollytelling</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd20bf7e84032a19===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#003B95',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#EBF3FF',
+        'on-primary-soft': '#003B95',
+        'navy': '#00205B',
+        'on-navy': '#FFFFFF',
+        'brand-gold': '#F5C400',
+        'on-brand-gold': '#181A1C',
+        'cinema-bg': '#14171C',
+        'on-cinema-bg': '#FFFFFF',
+        'cinema-cobalt': '#1E3F94',
+        'on-cinema-cobalt': '#FFFFFF',
+        'cinema-gold': '#F0C23B',
+        'on-cinema-gold': '#14171C',
+        'secondary': '#E07D47',
+        'on-secondary': '#181A1C',
+        'tertiary': '#4EAC6D',
+        'on-tertiary': '#181A1C',
+        'background': '#FFFFFF',
+        'on-background': '#181A1C',
+        'surface': '#FFFFFF',
+        'on-surface': '#181A1C',
+        'surface-2': '#F3F5F7',
+        'on-surface-2': '#181A1C',
+        'ink': '#181A1C',
+        'ink-2': '#66686D',
+        'line': '#E2E4E7',
+        'inverse': '#1C1E20',
+        'on-inverse': '#FFFFFF',
+        'success': '#159A49',
+        'on-success': '#181A1C',
+        'warning': '#C97D00',
+        'on-warning': '#181A1C',
+        'danger': '#D32F34',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'headline': ['"Figtree"', 'sans-serif'],
+        'title': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .font-cinema { font-family: 'Sora', 'Figtree', sans-serif; }
+    @keyframes rainFall {
+      0% { transform: translateY(-20%) translateX(0); opacity: 0; }
+      20% { opacity: 0.6; }
+      80% { opacity: 0.6; }
+      100% { transform: translateY(110%) translateX(-18px); opacity: 0; }
+    }
+    @keyframes bubbleUp {
+      0% { transform: translateY(30px) scale(0.7); opacity: 0; }
+      25% { opacity: 0.85; }
+      100% { transform: translateY(-140px) scale(1.2); opacity: 0; }
+    }
+    @keyframes flareSweep {
+      0%, 100% { transform: translateX(-25%) rotate(-12deg); opacity: 0.35; }
+      50% { transform: translateX(35%) rotate(-12deg); opacity: 0.75; }
+    }
+    .rain-streak-1 { animation: rainFall 1.1s linear infinite; }
+    .rain-streak-2 { animation: rainFall 1.4s linear 0.4s infinite; }
+    .rain-streak-3 { animation: rainFall 0.95s linear 0.7s infinite; }
+    .cinema-bubble-1 { animation: bubbleUp 3.2s ease-out infinite; }
+    .cinema-bubble-2 { animation: bubbleUp 4.0s ease-out 0.9s infinite; }
+    .cinema-bubble-3 { animation: bubbleUp 3.6s ease-out 1.7s infinite; }
+    .lens-flare { animation: flareSweep 6s ease-in-out infinite; }
+    .tilt-card { transform-style: preserve-3d; transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1); }
+    @media (pointer: fine) {
+      .droplet-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 24px;
+        height: 24px;
+        border-radius: 9999px;
+        border: 1.5px solid #F0C23B;
+        background: rgba(30, 63, 148, 0.28);
+        pointer-events: none;
+        z-index: 60;
+        transform: translate(-50%, -50%);
+        transition: transform 0.12s ease-out, width 0.2s, height 0.2s;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rain-streak-1, .rain-streak-2, .rain-streak-3,
+      .cinema-bubble-1, .cinema-bubble-2, .cinema-bubble-3,
+      .lens-flare {
+        animation: none !important;
+      }
+      .droplet-cursor { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-cinema-bg text-on-cinema-bg font-body antialiased min-h-screen flex flex-col overflow-x-clip">
+
+  <!-- Custom Water-Droplet Cursor (Desktop) -->
+  <div id="droplet-cursor" class="droplet-cursor hidden md:block" aria-hidden="true"></div>
+
+  <!-- Preloader: Winged VINALSTAR Logo + Percentage -->
+  <div id="cinema-preloader" class="fixed inset-0 z-50 bg-cinema-bg flex flex-col items-center justify-center gap-5 transition-opacity duration-500">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAiim7gP5IeCXapr_-F7F0BClx2uNe30kkN40kowhGEoodRvfRI8AKaR6TRmyaXhRax1whZ--5jRnj7c2JaxYw8v35ocZm0cMnnn69TDsrnDMYBfVaPh0IOMBU3-YTFavLl6h4VbNMP5mWmjD1Ia6_o1ETSDV42DqQXoTqgzQJ9Nw6o3FIMbYh4-XQwOhYWy0Igi_p4iJ61morcstJ6i_qHVRdChrtxect3bE0EPOyi2K3lkCyrfeT4S9Yu8P8ra005vcid" alt="VINALSTAR" class="h-14 w-auto object-contain drop-shadow-[0_0_8px_rgba(240,194,59,0.45)]" data-stitch-original-src="1b3441e1ed12c0f0===../../images/vinalstar_logo_transparent.png">
+    <div class="flex items-center gap-3">
+      <div class="w-40 h-1 rounded-full bg-surface/15 overflow-hidden">
+        <div id="preloader-bar" class="h-full bg-cinema-gold w-0 transition-all duration-150"></div>
+      </div>
+      <span id="preloader-pct" data-design-text-token="label-md" class="font-label text-label-md text-cinema-gold tabular-nums">0%</span>
+    </div>
+  </div>
+
+  <!-- (1) Thanh vàng tiện ích + Menu Navy -->
+  <div class="bg-cinema-gold text-on-cinema-gold border-b border-line">
+    <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin py-1.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions_car</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wide">1 viên 4g · Pha 4 lít nước</span>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Hotline: 1900 888 686</span>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-navy/95 text-on-navy border-b border-surface/10">
+    <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin py-3 flex items-center justify-between gap-4">
+      <a href="#" class="inline-flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cinema-gold rounded-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAiim7gP5IeCXapr_-F7F0BClx2uNe30kkN40kowhGEoodRvfRI8AKaR6TRmyaXhRax1whZ--5jRnj7c2JaxYw8v35ocZm0cMnnn69TDsrnDMYBfVaPh0IOMBU3-YTFavLl6h4VbNMP5mWmjD1Ia6_o1ETSDV42DqQXoTqgzQJ9Nw6o3FIMbYh4-XQwOhYWy0Igi_p4iJ61morcstJ6i_qHVRdChrtxect3bE0EPOyi2K3lkCyrfeT4S9Yu8P8ra005vcid" alt="VINALSTAR" class="h-10 w-auto object-contain block drop-shadow-[0_0_2px_rgba(255,255,255,0.75)]" data-stitch-original-src="1b3441e1ed12c0f0===../../images/vinalstar_logo_transparent.png">
+      </a>
+
+      <nav aria-label="Điều hướng chính" class="hidden md:flex items-center gap-7">
+        <a href="#bo-suu-tap" data-design-text-token="label-md" class="font-label text-label-md text-on-navy hover:text-cinema-gold transition duration-state-change uppercase">Viên sủi</a>
+        <a href="#cau-chuyen" data-design-text-token="label-md" class="font-label text-label-md text-on-navy hover:text-cinema-gold transition duration-state-change uppercase">Câu chuyện</a>
+        <a href="#scene-3d" data-design-text-token="label-md" class="font-label text-label-md text-on-navy hover:text-cinema-gold transition duration-state-change uppercase">Ống 3D</a>
+        <a href="#scene-order" data-design-text-token="label-md" class="font-label text-label-md text-on-navy hover:text-cinema-gold transition duration-state-change uppercase">Đặt mua</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- Ambient Audio Toggle (Default OFF) -->
+        <button id="audio-toggle-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-surface/20 bg-surface/5 text-on-navy hover:border-cinema-gold transition duration-state-change">
+          <span id="audio-icon" class="material-symbols-outlined text-[18px] text-cinema-gold" aria-hidden="true">volume_off</span>
+          <span id="audio-label" data-design-text-token="label-md" class="hidden sm:inline font-label text-label-md">Âm thanh: Tắt</span>
+        </button>
+
+        <!-- Magnetic Order CTA -->
+        <a href="#scene-order" data-magnetic class="inline-flex items-center justify-center px-5 py-2 rounded-full bg-cinema-gold text-on-cinema-gold font-label hover:opacity-90 transition duration-state-change whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Đặt mua</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- (2) Hero xe dưới mưa kèm slogan -->
+    <section id="scene-hero" class="relative min-h-[78vh] w-full flex items-end overflow-hidden bg-cinema-bg">
+      <img id="hero-rain-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDF4fs2ZoaTedUCpQyEUEURIZLP-v458QN7C81IL9oRXyGdbDGCRfGU9zxzCMv38Icpb43L6zBH0cFH2eOm2f5WqbVNNH0vs5AMlw_k-XIm9nGMgNZYRGaaVwwSB3ADpAFgLfyzMDrdZa1kBeeNtaxDLFK9i8FIcm336FCg_TPO-Wf37rLuZ2Vy5zcgIduryTm9avIB_OEcy2PyPfZ1xEWEp_cpz5OMwP9gUYGBO09avo5n_Z3G1Nf8dvN_d1P3" alt="Xe SUV sang trọng chạy dưới mưa lớn trên đường đèo lúc chạng vạng" class="absolute inset-0 w-full h-full object-cover block" data-stitch-original-src="7a38d393f4c045c6===../../images/cinema_suv_rain_21_9.jpg">
+      <!-- Rain Streaks Overlay (fades on scroll) -->
+      <div id="hero-rain-layer" aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+        <span class="rain-streak-1 absolute top-0 left-[18%] w-0.5 h-24 bg-gradient-to-b from-transparent via-primary-soft/60 to-transparent"></span>
+        <span class="rain-streak-2 absolute top-0 left-[47%] w-0.5 h-28 bg-gradient-to-b from-transparent via-primary-soft/50 to-transparent"></span>
+        <span class="rain-streak-3 absolute top-0 left-[76%] w-0.5 h-20 bg-gradient-to-b from-transparent via-primary-soft/65 to-transparent"></span>
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-cinema-bg via-cinema-bg/45 to-cinema-bg/20"></div>
+
+      <div class="relative z-10 max-w-[1280px] w-full mx-auto px-gutter-md md:px-page-margin pb-16 md:pb-20 flex flex-col items-start gap-4">
+        <span data-design-text-token="label-md" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cinema-cobalt text-on-cinema-cobalt border border-surface/20 font-label text-label-md uppercase tracking-wider">
+          VINALSTAR · 15 viên x 4g
+        </span>
+        <h1 data-design-text-token="display-lg" class="font-cinema text-display-lg-mobile md:text-display-lg text-on-cinema-bg text-balance max-w-2xl">Sạch bóng kính lái. Vững tay lái mọi cơn mưa.</h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-cinema-bg/85 max-w-md text-pretty">Công nghệ viên sủi VINALSTAR chuẩn sinh học.</p>
+      </div>
+    </section>
+
+    <!-- (3) 4 thẻ ảnh sản phẩm (3D Tilt on Hover) -->
+    <section class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin -mt-8 relative z-10 pb-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="#scene-3d" class="tilt-card group relative rounded-sm overflow-hidden border border-surface/15 bg-gradient-to-b from-cinema-cobalt/45 to-cinema-bg h-48 flex items-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzx77ecw3vK7bCHckt-vJYwLVNLZ2NbDSCYHEkVwULhb2UqhkhL4KyE7ifm9v8QnbIcbCwt7yD1ViQFysjdwZuR_CWdPuFWr8EMcpo899FTWVlsdJhWHSjSRuLExKQqaTXuk-gNRCn8Lzth1C3ZmvE_H8oi0LpIKh8NtWaxrTYFUzRW8LRiAXjy6qTQ2RIkoQtGt_u051V22UNKpd5DicDFCOsSl0tWZUW_sssw0quixL-mbKSS2zXxpqKrac" alt="Lọ 15 viên đậm đặc VINALSTAR" class="absolute inset-0 w-full h-full object-contain p-4 pb-10" data-stitch-original-src="5bd1c7e2855652ac===../../images/vinalstar_tube_nobg.png">
+          <div class="relative w-full p-4 bg-gradient-to-t from-cinema-bg/95 via-cinema-bg/70 to-transparent text-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-cinema-gold uppercase">Lọ 15 viên đậm đặc</span>
+          </div>
+        </a>
+        <a href="#scene-macro" class="tilt-card group relative rounded-sm overflow-hidden border border-surface/15 bg-cinema-bg h-48 flex items-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDka-JpQgbxe4lYqIWUDlb9Cscs50AuTdbePN2dyR2o5wacvOqJ-QIbk7Y4XkMbbgUtil7kmb0wZs5QnN9JlU-IEydQykL1VVzHfPqA3lZkiA5fD7JYSzoBmbPw51ad_CcrXB7haJkqH6zCss9kLcRst_Ol7Lf_V5KvvJdpreQGR7mA9fswS0hPJT__FoORZkaJzM2DALTsrFkLOpWcPnbUxsBT5goKC3_R3d0UAotYVSQkIVPjVUwBGsrnncHLeZTWC9w" alt="Mở nắp lọ sủi bọt" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="06e1f5106494f6ba===../../images/cinema_macro_dissolve_new.jpg">
+          <div class="relative w-full p-4 bg-gradient-to-t from-cinema-bg/95 via-cinema-bg/70 to-transparent text-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-cinema-bg uppercase">Mở nắp lọ sủi bọt</span>
+          </div>
+        </a>
+        <a href="#cau-chuyen" class="tilt-card group relative rounded-sm overflow-hidden border border-surface/15 bg-cinema-bg h-48 flex items-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBY9rrsfLdjVZV8KXtk1keks3ey3OH8dgLtMur7-EBjlOHDhUZcCzHWAeL9Z9RNgokFgchHPqGo8tBsqVaXC27penTaFN-F_cR8aUkC0X0_UMJ_4HPwu8KhPN3bLd8ie7oLKWf8fjqpxI520nYXqIbyUnJkATat-myskACRZrfeRb1VQZbqpJOlZzJIVF_nUnSAvA_WQhlTanCRSuc-lFce9BqdGLVY6YxJbFhanCMYsoMdsjLSPI-xyXuxUMo9JP98" alt="Sạch dầu mỡ &amp; côn trùng" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="150a014f1a414f7d===../../images/cinema_split_windshield.jpg">
+          <div class="relative w-full p-4 bg-gradient-to-t from-cinema-bg/95 via-cinema-bg/70 to-transparent text-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-cinema-gold uppercase">Sạch dầu mỡ &amp; côn trùng</span>
+          </div>
+        </a>
+        <a href="#scene-order" class="tilt-card group relative rounded-sm overflow-hidden border border-surface/15 bg-cinema-bg h-48 flex items-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDC9O0YWRKqrOZlZS0T4euJv5cyzer-EuYjkisstrlTxqO4ZK_eDDhKo00ZE55IyvBSplK4umkW4_gJgVue3KEDazJtt7Qt45j5b7RBCr2J99jczOLZKOTj9t6iulNEtwha-Tap6yFrT1m4fr8pChjLUguRDKBKGztWPElGPKqmSp3X69Uf4nqYFieL6N9OySRhEzc3Ad_f68ud-uqGfg0ZwntMyD-DQi0iwPZp2q9w5MxesTA0LEMs0ZY" alt="Ưu đãi Mua 2 Tặng 1" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="7ab5601dc9c4bf8d===../../uploads/gemini_generated_image_ml5boeml5boeml5b-18bc37.png">
+          <div class="relative w-full p-4 bg-gradient-to-t from-cinema-bg/95 via-cinema-bg/70 to-transparent text-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-cinema-bg uppercase">Ưu đãi Mua 2 Tặng 1</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- (4) 2 khối ảnh lớn "Viên sủi đậm đặc" và "Chăm sóc kính lái" -->
+    <section id="bo-suu-tap" class="w-full grid grid-cols-1 md:grid-cols-2 border-t border-surface/10">
+      <a href="#scene-3d" class="group relative h-[320px] md:h-[380px] overflow-hidden bg-cinema-bg flex items-center justify-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDka-JpQgbxe4lYqIWUDlb9Cscs50AuTdbePN2dyR2o5wacvOqJ-QIbk7Y4XkMbbgUtil7kmb0wZs5QnN9JlU-IEydQykL1VVzHfPqA3lZkiA5fD7JYSzoBmbPw51ad_CcrXB7haJkqH6zCss9kLcRst_Ol7Lf_V5KvvJdpreQGR7mA9fswS0hPJT__FoORZkaJzM2DALTsrFkLOpWcPnbUxsBT5goKC3_R3d0UAotYVSQkIVPjVUwBGsrnncHLeZTWC9w" alt="Viên sủi đậm đặc" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-stitch-original-src="06e1f5106494f6ba===../../images/cinema_macro_dissolve_new.jpg">
+        <div class="absolute inset-0 bg-cinema-bg/60 group-hover:bg-cinema-cobalt/45 transition-colors"></div>
+        <h2 data-design-text-token="headline-lg" class="relative z-10 font-cinema text-headline-lg-mobile md:text-headline-lg text-cinema-gold uppercase tracking-wide text-center px-6">Viên sủi đậm đặc</h2>
+      </a>
+      <a href="#scene-before-after" class="group relative h-[320px] md:h-[380px] overflow-hidden bg-cinema-bg flex items-center justify-center border-t md:border-t-0 md:border-l border-surface/15">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBY9rrsfLdjVZV8KXtk1keks3ey3OH8dgLtMur7-EBjlOHDhUZcCzHWAeL9Z9RNgokFgchHPqGo8tBsqVaXC27penTaFN-F_cR8aUkC0X0_UMJ_4HPwu8KhPN3bLd8ie7oLKWf8fjqpxI520nYXqIbyUnJkATat-myskACRZrfeRb1VQZbqpJOlZzJIVF_nUnSAvA_WQhlTanCRSuc-lFce9BqdGLVY6YxJbFhanCMYsoMdsjLSPI-xyXuxUMo9JP98" alt="Chăm sóc kính lái" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-stitch-original-src="150a014f1a414f7d===../../images/cinema_split_windshield.jpg">
+        <div class="absolute inset-0 bg-cinema-bg/60 group-hover:bg-cinema-cobalt/45 transition-colors"></div>
+        <h2 data-design-text-token="headline-lg" class="relative z-10 font-cinema text-headline-lg-mobile md:text-headline-lg text-cinema-gold uppercase tracking-wide text-center px-6">Chăm sóc kính lái</h2>
+      </a>
+    </section>
+
+    <!-- (5) "Câu chuyện viên sủi" — 3-Chapter Sticky Scrollytelling (300vh) -->
+    <section id="cau-chuyen" class="relative bg-surface-2 text-ink border-t border-line">
+      <!-- Interactive Sticky Scrollytelling Stage (300vh total, hidden when prefers-reduced-motion or GSAP unavailable) -->
+      <div id="story-scrolly-wrapper" class="relative h-[300vh] motion-reduce:hidden">
+        <div id="story-pinned-stage" class="sticky top-0 h-[100vh] max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-6 md:py-10 flex flex-col justify-between gap-4">
+          <!-- Section Header (unchanged copy) -->
+          <div class="text-center flex flex-col gap-1.5">
+            <h2 data-design-text-token="headline-lg" class="font-cinema text-headline-lg-mobile md:text-headline-lg text-ink uppercase">Câu chuyện viên sủi</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink-2">Tinh gọn một viên, sạch trong mọi hành trình.</p>
+          </div>
+
+          <!-- Center Stage: Scrollytelling Canvas + Single Active Chapter Copy -->
+          <div class="relative flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-surface rounded-xl border border-line p-4 md:p-6 shadow-sm overflow-hidden">
+            <!-- Left/Top Chapter Text & Final CTA -->
+            <div class="lg:col-span-5 flex flex-col justify-center gap-3 z-10 order-2 lg:order-1">
+              <div id="story-chapter-1-copy" class="story-copy flex flex-col gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-cinema-cobalt uppercase tracking-widest">Chương 01</span>
+                <h3 data-design-text-token="headline-lg" class="font-cinema text-title-lg md:text-headline-md text-navy">Nén phân tử 4G</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-ink-2">1 viên nén cô đặc tương đương 4 lít dung dịch chuẩn.</p>
+              </div>
+
+              <div id="story-chapter-2-copy" class="story-copy hidden flex-col gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-cinema-cobalt uppercase tracking-widest">Chương 02</span>
+                <h3 data-design-text-token="headline-lg" class="font-cinema text-title-lg md:text-headline-md text-navy">Chạm nước là tan nhanh</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-ink-2">Sủi bọt siêu mịn, hòa tan hoàn toàn trong 5 giây.</p>
+              </div>
+
+              <div id="story-chapter-3-copy" class="story-copy hidden flex-col gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-cinema-cobalt uppercase tracking-widest">Chương 03</span>
+                <h3 data-design-text-token="headline-lg" class="font-cinema text-title-lg md:text-headline-md text-navy">Chuẩn sinh học</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-ink-2">Sạch sâu kính lái, an toàn tuyệt đối cho sơn xe và cần gạt.</p>
+              </div>
+
+              <!-- Shield Badge & Final Gold CTA (revealed at end of Chapter 3) -->
+              <div id="story-final-cta" class="hidden flex-col items-start gap-2.5 pt-1">
+                <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-navy/5 border border-cinema-cobalt/20">
+                  <span class="material-symbols-outlined text-[20px] text-cinema-cobalt" aria-hidden="true">verified_user</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-navy">An toàn sơn xe và cần gạt</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-2">Một viên nhỏ gọn — trọn vẹn tầm nhìn trong suốt mọi hành trình.</p>
+                <a href="#scene-order" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-cinema-gold text-on-cinema-gold font-label text-label-lg hover:brightness-105 transition duration-state-change">
+                  <span>Mua ngay</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right/Main High-DPI 60fps Canvas Stage -->
+            <div class="lg:col-span-7 relative h-[220px] sm:h-[300px] lg:h-full max-h-[380px] rounded-lg bg-gradient-to-br from-surface-2 via-surface to-cinema-cobalt/10 border border-line overflow-hidden order-1 lg:order-2">
+              <canvas id="story-canvas" class="w-full h-full block"></canvas>
+            </div>
+          </div>
+
+          <!-- Bottom 3-Milestone Clickable Progress Bar -->
+          <div class="max-w-[780px] w-full mx-auto flex flex-col gap-2.5">
+            <div class="relative h-1.5 w-full rounded-full bg-navy/10 overflow-hidden">
+              <div id="story-progress-fill" class="h-full w-0 rounded-full bg-gradient-to-r from-cinema-cobalt via-cinema-cobalt to-cinema-gold transition-[width] duration-75"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-story-jump="0" class="story-step-btn group flex items-center justify-center sm:justify-start gap-2 px-2.5 py-2 rounded-lg text-left transition duration-state-change bg-navy text-surface">
+                <span class="w-2.5 h-2.5 rounded-full bg-cinema-gold shrink-0"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">01 · Nén phân tử 4G</span>
+              </button>
+              <button type="button" data-story-jump="0.38" class="story-step-btn group flex items-center justify-center sm:justify-start gap-2 px-2.5 py-2 rounded-lg text-left transition duration-state-change bg-surface text-ink-2 border border-line hover:border-cinema-cobalt">
+                <span class="w-2.5 h-2.5 rounded-full bg-cinema-cobalt/35 shrink-0"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">02 · Chạm nước là tan</span>
+              </button>
+              <button type="button" data-story-jump="0.74" class="story-step-btn group flex items-center justify-center sm:justify-start gap-2 px-2.5 py-2 rounded-lg text-left transition duration-state-change bg-surface text-ink-2 border border-line hover:border-cinema-cobalt">
+                <span class="w-2.5 h-2.5 rounded-full bg-cinema-cobalt/35 shrink-0"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">03 · Chuẩn sinh học</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Automatic Static 3-Card Fallback for prefers-reduced-motion: reduce OR missing scroll library -->
+      <div id="story-static-fallback" class="hidden motion-reduce:block py-section-lg">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-10">
+          <div class="text-center flex flex-col gap-2">
+            <h2 data-design-text-token="headline-lg" class="font-cinema text-headline-lg-mobile md:text-headline-lg text-ink uppercase">Câu chuyện viên sủi</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-ink-2">Tinh gọn một viên, sạch trong mọi hành trình.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="flex flex-col group">
+              <div class="overflow-hidden bg-cinema-bg rounded-sm border border-line">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmWOdts3Kfuty-0XOH1h7Bf2LGwPpCEmOwXkKw1e0aKQWc-0qt24jF_IwT84ou6Eh4qxfRul8XMiULWjur1_zY4iVtDaDmNRiK7TEtjnkJpdBB5ilP5U2YYoE_dNW2XyiRMcSBVt7RDT_n9WFARxXVBzNBAe5dNrAAx9pbM0nfylE-b-enIwNNowKK_1c6oHQRJ0p2kzJGpzDzyJIKyCb1UdEo_8E3UJ7Ub0JR9xzScw-Dsl_tctgUA6qW_vA" alt="Nén phân tử 4g" class="w-full aspect-[16/10] object-cover block" data-stitch-original-src="fade8bf953d55072===../../images/visual_tablet_macro.jpg">
+              </div>
+              <div class="bg-surface border border-line -mt-8 mr-6 p-5 relative z-10 flex flex-col gap-2 flex-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-cinema-cobalt uppercase">Nén phân tử 4g</span>
+                <h3 data-design-text-token="title-md" class="font-cinema text-title-md text-ink">1 viên pha thành 4 lít</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-2">1 hộp 15 viên tương đương 60 lít dung dịch chuẩn.</p>
+              </div>
+            </article>
+            <article class="flex flex-col group">
+              <div class="overflow-hidden bg-cinema-cobalt rounded-sm border border-line">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDka-JpQgbxe4lYqIWUDlb9Cscs50AuTdbePN2dyR2o5wacvOqJ-QIbk7Y4XkMbbgUtil7kmb0wZs5QnN9JlU-IEydQykL1VVzHfPqA3lZkiA5fD7JYSzoBmbPw51ad_CcrXB7haJkqH6zCss9kLcRst_Ol7Lf_V5KvvJdpreQGR7mA9fswS0hPJT__FoORZkaJzM2DALTsrFkLOpWcPnbUxsBT5goKC3_R3d0UAotYVSQkIVPjVUwBGsrnncHLeZTWC9w" alt="Sủi bọt siêu mịn" class="w-full aspect-[16/10] object-cover block" data-stitch-original-src="06e1f5106494f6ba===../../images/cinema_macro_dissolve_new.jpg">
+              </div>
+              <div class="bg-surface border border-line -mt-8 mr-6 p-5 relative z-10 flex flex-col gap-2 flex-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-cinema-cobalt uppercase">Sủi bọt siêu mịn</span>
+                <h3 data-design-text-token="title-md" class="font-cinema text-title-md text-ink">Chạm nước là tan nhanh</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-2">Sodium Bicarbonate &amp; Fumaric Acid tan hoàn toàn trong 5 giây.</p>
+              </div>
+            </article>
+            <article class="flex flex-col group">
+              <div class="overflow-hidden bg-cinema-bg rounded-sm border border-line">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXc258pB6TQd27bednBXZh2yYvFczxDK_fsvn8_d4AbvFGn0Ou9170zrgnlAMyl6lOujwz8PmE3SkR2KEqE6TkQFvIokWklwqyZUbBnbqp2Vgpp80HgiOKyzxaIPSc_TfUDm_Q2FTF1cHp7jXnYHxUek3OmfLog4lMS90UhhHGes1ApXO_9NiMyqASy655wPbiurx1gV5N2rOgWOUacwlYv5dV48syTI9-cuDBcixmmvsXOBvrORQWvLLxm8Y" alt="Chuẩn sinh học" class="w-full aspect-[16/10] object-cover block" data-stitch-original-src="ce27f007e8d9abcb===../../images/visual_rain_beading.jpg">
+              </div>
+              <div class="bg-surface border border-line -mt-8 mr-6 p-5 relative z-10 flex flex-col gap-2 flex-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-cinema-cobalt uppercase">Chuẩn sinh học</span>
+                <h3 data-design-text-token="title-md" class="font-cinema text-title-md text-ink">Bảo vệ sơn xe &amp; cần gạt</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-ink-2">Sodium Lauryl Sulfate làm sạch sâu, an toàn gioăng cao su.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- (6) Khối cobalt giới thiệu ống sản phẩm 3D + viên sủi rơi -->
+    <section id="scene-3d" class="relative w-full py-section-lg bg-gradient-to-b from-cinema-bg via-cinema-cobalt/40 to-cinema-bg flex items-center overflow-hidden border-t border-surface/10">
+      <div class="max-w-[1280px] w-full mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 flex flex-col items-start gap-4 z-10">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-cinema-gold uppercase tracking-widest">Mô hình 3D tương tác</span>
+          <h2 data-design-text-token="headline-lg" class="font-cinema text-headline-lg-mobile md:text-headline-lg text-on-cinema-bg text-balance">Ống 15 viên đậm đặc.</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-cinema-bg/80">Xoay theo cuộn, gọn nhẹ trong tầm tay.</p>
+          <div class="pt-2 flex items-center gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzx77ecw3vK7bCHckt-vJYwLVNLZ2NbDSCYHEkVwULhb2UqhkhL4KyE7ifm9v8QnbIcbCwt7yD1ViQFysjdwZuR_CWdPuFWr8EMcpo899FTWVlsdJhWHSjSRuLExKQqaTXuk-gNRCn8Lzth1C3ZmvE_H8oi0LpIKh8NtWaxrTYFUzRW8LRiAXjy6qTQ2RIkoQtGt_u051V22UNKpd5DicDFCOsSl0tWZUW_sssw0quixL-mbKSS2zXxpqKrac" alt="Ống viên sủi VINALSTAR chính hãng" class="w-32 h-14 rounded-lg border border-surface/20 object-contain p-1.5 bg-cinema-bg" data-stitch-original-src="5bd1c7e2855652ac===../../images/vinalstar_tube_nobg.png">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-cinema-bg/80">Sản phẩm chính hãng VINALSTAR</span>
+          </div>
+        </div>
+
+        <div id="tube-3d-stage" class="lg:col-span-7 relative h-[400px] md:h-[480px] rounded-xl border border-surface/15 bg-navy overflow-hidden flex items-center justify-center">
+          <!-- Expanding Blue Rim Glow & Reflective Floor Gradient -->
+          <div id="tube-glow-aura" aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(30,63,148,0.45),transparent_68%)] transition-transform duration-700"></div>
+          <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-cinema-bg/90 via-navy/60 to-transparent"></div>
+
+          <!-- Three.js 3D Horizontal Tube + Separate Cap + 5 Tablets + Mist & Golden Particles -->
+          <canvas id="three-tube-canvas" class="relative z-10 w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+          <!-- Top-Left Hint: Chạm để mở -->
+          <button id="tap-to-open-btn" type="button" class="absolute top-4 left-4 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cinema-cobalt/90 text-on-cinema-cobalt border border-surface/25 hover:border-cinema-gold font-label transition duration-state-change">
+            <span class="material-symbols-outlined text-[16px] text-cinema-gold" aria-hidden="true">touch_app</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Chạm để mở</span>
+          </button>
+
+          <!-- Top-Right Replay Button: Xem lại -->
+          <button id="replay-tube-btn" type="button" class="absolute top-4 right-4 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cinema-bg/85 text-on-cinema-bg border border-surface/20 hover:border-cinema-gold font-label transition duration-state-change">
+            <span class="material-symbols-outlined text-[16px] text-cinema-gold" aria-hidden="true">replay</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Xem lại</span>
+          </button>
+
+          <!-- Bottom Reveal Bar: Sản phẩm chính hãng VINALSTAR + Đặt mua -->
+          <div id="tube-reveal-bar" class="absolute inset-x-4 bottom-4 z-20 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-cinema-bg/85 border border-surface/15 transition-opacity duration-500">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-cinema-gold">Sản phẩm chính hãng VINALSTAR</span>
+            <a href="#scene-order" class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-cinema-gold text-on-cinema-gold font-label hover:opacity-90 transition duration-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Đặt mua</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CẢNH 3: Macro viên sủi thả vào nước — sủi bọt, bọt khí bay lên, bokeh lơ lửng -->
+    <section id="scene-macro" class="relative min-h-[85vh] w-full py-section-lg overflow-hidden flex items-center bg-cinema-cobalt/25 border-t border-surface/10">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDka-JpQgbxe4lYqIWUDlb9Cscs50AuTdbePN2dyR2o5wacvOqJ-QIbk7Y4XkMbbgUtil7kmb0wZs5QnN9JlU-IEydQykL1VVzHfPqA3lZkiA5fD7JYSzoBmbPw51ad_CcrXB7haJkqH6zCss9kLcRst_Ol7Lf_V5KvvJdpreQGR7mA9fswS0hPJT__FoORZkaJzM2DALTsrFkLOpWcPnbUxsBT5goKC3_R3d0UAotYVSQkIVPjVUwBGsrnncHLeZTWC9w" alt="Macro viên sủi VINALSTAR tan trong nước với bọt khí bay lên" class="parallax-macro absolute inset-0 w-full h-full object-cover opacity-60 block" data-stitch-original-src="06e1f5106494f6ba===../../images/cinema_macro_dissolve_new.jpg">
+      <div class="absolute inset-0 bg-gradient-to-r from-cinema-bg via-cinema-bg/85 to-cinema-cobalt/40"></div>
+
+      <!-- Rising Bubbles & Bokeh Layer -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+        <span class="cinema-bubble-1 absolute bottom-12 left-[25%] w-5 h-5 rounded-full bg-primary-soft/40 border border-primary-soft/60"></span>
+        <span class="cinema-bubble-2 absolute bottom-8 left-[58%] w-8 h-8 rounded-full bg-cinema-gold/25 border border-cinema-gold/50"></span>
+        <span class="cinema-bubble-3 absolute bottom-16 left-[78%] w-4 h-4 rounded-full bg-primary-soft/50"></span>
+      </div>
+
+      <div class="relative z-10 max-w-[1280px] w-full mx-auto px-gutter-md md:px-page-margin flex flex-col items-start gap-4">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-cinema-gold uppercase tracking-widest">Phản ứng phân tử</span>
+        <h2 data-design-text-token="headline-lg" class="font-cinema text-headline-lg-mobile md:text-headline-lg text-on-cinema-bg text-balance">Chạm nước là tan.</h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-cinema-bg max-w-md">Sủi bọt siêu mịn, hoàn toàn không để lại cặn.</p>
+      </div>
+    </section>
+
+    <!-- CẢNH 4: Before / After — Kéo cần gạt nước quét sạch kính bẩn -->
+    <section id="scene-before-after" class="py-section-lg bg-cinema-bg border-t border-surface/10">
+      <div class="max-w-[1100px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-cinema-gold uppercase tracking-widest">Kiểm chứng thực tế</span>
+            <h2 data-design-text-token="headline-lg" class="font-cinema text-headline-lg-mobile md:text-headline-lg text-on-cinema-bg">Một lần gạt sạch bóng.</h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-cinema-bg/75">Kéo thanh gạt để so sánh trước và sau.</p>
+        </div>
+
+        <div id="wiper-compare" class="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-surface/20 select-none bg-inverse">
+          <!-- After (Clean) -->
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBY9rrsfLdjVZV8KXtk1keks3ey3OH8dgLtMur7-EBjlOHDhUZcCzHWAeL9Z9RNgokFgchHPqGo8tBsqVaXC27penTaFN-F_cR8aUkC0X0_UMJ_4HPwu8KhPN3bLd8ie7oLKWf8fjqpxI520nYXqIbyUnJkATat-myskACRZrfeRb1VQZbqpJOlZzJIVF_nUnSAvA_WQhlTanCRSuc-lFce9BqdGLVY6YxJbFhanCMYsoMdsjLSPI-xyXuxUMo9JP98" alt="Kính lái sạch bóng sau khi dùng VINALSTAR" class="absolute inset-0 w-full h-full object-cover block" data-stitch-original-src="150a014f1a414f7d===../../images/cinema_split_windshield.jpg">
+          <span data-design-text-token="label-sm" class="absolute top-4 right-4 px-3 py-1 rounded-full bg-cinema-cobalt text-on-cinema-cobalt font-label text-label-sm">Sau VINALSTAR</span>
+
+          <!-- Before (Dirty) clipped by width -->
+          <div id="before-clip" class="absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r-2 border-cinema-gold">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC25dE14IIcMeqtf8BjUqzSHx5ViYYpvKY7RirzRJWnYTvYXQ6gB8mAhax5rcID8dAqSf9rGCFD87kDPyoat5XiGENJ-9DENftPUX3w7oaFMQ_nD6xRborEGX2G_DTa45tKjs3y-Snh2J7C4TUyrJG0RF179PhgGc_wjOqCV8edyjWSUS9d76I-6QiK-viz-4orHVyV_CEKr6WuRwkvPeyIDdiivYaSnUNeElUWA4UqypH5VI1IGwa7Xr857wZs-dw" alt="Kính lái bám bụi dầu mỡ trước khi rửa" class="absolute inset-0 w-full h-full object-cover max-w-none block" style="width: 100vw; max-width: 1100px;" data-stitch-original-src="d1c83facbc668302===../../images/cinema_dirty_windshield.jpg">
+            <span data-design-text-token="label-sm" class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cinema-bg/85 text-on-cinema-bg font-label text-label-sm">Trước khi dùng</span>
+          </div>
+
+          <!-- Draggable Wiper Handle -->
+          <input id="wiper-range" type="range" min="5" max="95" value="50" aria-label="Kéo để so sánh trước và sau khi dùng VINALSTAR" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20">
+          <div id="wiper-handle" aria-hidden="true" class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-cinema-gold text-on-cinema-gold flex items-center justify-center shadow-lg">
+            <span class="material-symbols-outlined text-[22px]">compare_arrows</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CẢNH 5: Gallery tình huống lái xe (4:5 vertical, 3D tilt hover) -->
+    <section id="scene-gallery" class="py-section-lg bg-cinema-bg border-t border-surface/10">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-10">
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-cinema-gold uppercase tracking-widest">Mọi điều kiện thời tiết</span>
+          <h2 data-design-text-token="headline-lg" class="font-cinema text-headline-lg-mobile md:text-headline-lg text-on-cinema-bg">Vững lái mọi cung đường.</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-cinema-bg/75">Mưa đèo · Bụi đường · Nắng gắt.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="tilt-card relative aspect-[4/5] rounded-xl overflow-hidden border border-surface/15 bg-inverse">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQ1DZzra3_G9xO1JcC8Lh4Ptz_sOpir79it3qXf6oD3J-W6ws15-XSdQhLC8CgXoPIy3nmMIvyBDpBhb2MpCYw7plDF_kzrqy9tlF4DfwPPNc7iyzJdFC1JaqtM5eeGrneLoJkp00RRsHYrkrwsveLC_0yXI1kgL02XVNUXUI4_T4skA5E3tuYF-0CxQfrcvzsl_ROw2RAMlS1XJbp8jdDJseiQfpNzfO_S9W3e2jngKHC36BW4frXAP2NcnQ_" alt="Lái xe qua mưa đèo" class="w-full h-full object-cover block" data-stitch-original-src="837b89b0d48b2b15===../../images/cinema_mountain_rain.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-cinema-bg/90 via-transparent to-transparent flex items-end p-6">
+              <h3 data-design-text-token="title-lg" class="font-cinema text-title-lg text-on-cinema-bg">Mưa đèo</h3>
+            </div>
+          </article>
+
+          <article class="tilt-card relative aspect-[4/5] rounded-xl overflow-hidden border border-surface/15 bg-inverse">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrClHOiEl7v_pBQoY4ohK9vv4UI8PgzoOMC15h2VSErVkSnpnooDUZyuGrsuVwjTCaRORvXFQWVpw2YHGLz7G7e2Zf7R3oQt-A-iaWVkhc6XRkPJWOwQyfqaiTM9lj1JvV8hroRBymVrFXkB8krb3PvSBPLTcmEde3EjlQhWNLwCh3UdRJqoCpunM3EOJ9uzcPYqhV3r66V37HbX2ZD1-XCANB-Y0FLywTUVe2NVrUXbqjUE7ykvQrYcnMrh" alt="Lái xe trên đường bụi" class="w-full h-full object-cover block" data-stitch-original-src="4fef7e5929324831===../../images/cinema_dusty_road.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-cinema-bg/90 via-transparent to-transparent flex items-end p-6">
+              <h3 data-design-text-token="title-lg" class="font-cinema text-title-lg text-on-cinema-bg">Bụi đường</h3>
+            </div>
+          </article>
+
+          <article class="tilt-card relative aspect-[4/5] rounded-xl overflow-hidden border border-surface/15 bg-inverse">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC74OxVwCsEhus93-kuwxM2zfMI_KQH9EIETm2o36gxaRseyeDkU1osYZqs9OUlIQ_1R01yT4_R77kdlR-mI7gCAPMNWNSthVHC-wTqx8eecsFyAGlsuG8zCxoL2oXMD2SDhAMhl2EHhc7viOgjjjDD8x-GQ4FqgpkfV2ZacwzBH7YGcX8Eyu5k2fb4ujoWZ7yT9Ay3_WNxeqNqyDQ1_uQ1LAr77GdOBQ0_SfO1CoLBmiQHaV2DA3Xlekg" alt="Lái xe dưới nắng gắt" class="w-full h-full object-cover block" data-stitch-original-src="142d1cb9925be5c9===../../images/cinema_sun_glare.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-cinema-bg/90 via-transparent to-transparent flex items-end p-6">
+              <h3 data-design-text-token="title-lg" class="font-cinema text-title-lg text-on-cinema-bg">Nắng gắt</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CẢNH 6: Ba con số lớn đếm chạy: 4g · 60 lít · 5 giây -->
+    <section id="scene-metrics" class="py-section-lg bg-cinema-cobalt/20 border-t border-surface/10">
+      <div class="max-w-[1100px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-12 text-center">
+        <div class="flex flex-col gap-2">
+          <h2 data-design-text-token="headline-lg" class="font-cinema text-headline-lg-mobile md:text-headline-lg text-on-cinema-bg">Hiệu suất vượt trội.</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-cinema-bg/75">Một hộp cho cả hành trình dài.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="p-8 rounded-xl border border-surface/15 bg-cinema-bg/70 flex flex-col items-center gap-2">
+            <span data-design-text-token="display-lg" class="font-cinema text-display-lg-mobile md:text-display-lg text-cinema-gold tabular-nums"><span class="count-num" data-target="4">4</span>g</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-cinema-bg/80">Mỗi viên nén đậm đặc</span>
+          </div>
+
+          <div class="p-8 rounded-xl border border-surface/15 bg-cinema-bg/70 flex flex-col items-center gap-2">
+            <span data-design-text-token="display-lg" class="font-cinema text-display-lg-mobile md:text-display-lg text-cinema-gold tabular-nums"><span class="count-num" data-target="60">60</span> lít</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-cinema-bg/80">Dung dịch rửa kính mỗi hộp</span>
+          </div>
+
+          <div class="p-8 rounded-xl border border-surface/15 bg-cinema-bg/70 flex flex-col items-center gap-2">
+            <span data-design-text-token="display-lg" class="font-cinema text-display-lg-mobile md:text-display-lg text-cinema-gold tabular-nums"><span class="count-num" data-target="5">5</span> giây</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-cinema-bg/80">Hòa tan hoàn toàn không cặn</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CẢNH 7: Cảnh kết — Ống sản phẩm giữa nền xanh, lens flare vàng, nút Đặt mua + SĐT -->
+    <section id="scene-order" class="relative py-section-lg bg-cinema-cobalt overflow-hidden border-t border-surface/15">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAf0Zi0fF8_mILueAdjgC9XBW0EpKg00p2o8r2bWfUepKr9nlxmZhuenXMdjbW7N-sQ2Te_GHvekqPIbp41rfBU2N1GNFqcpjH8vU58JV6iLM2mFsnONJXG1649ue6D4dK2PGU_hQBX7dylMtKZGV5quahKeFqqzKGOgvV3PA-39x909BizSXYHSVmBiwfK2wwrAecxCqCm5LOUnMYnJrsMXmESX_iZTfZUbMUYONX_TbnIfJHQ-7V1P4cN3bF" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover block" data-stitch-original-src="e13974f68703d11e===../../images/cinema_cta_cobalt_bg.jpg">
+      <div class="absolute inset-0 bg-gradient-to-b from-cinema-cobalt/75 via-cinema-bg/75 to-cinema-cobalt/80"></div>
+      <!-- Golden Lens Flare Sweep -->
+      <div aria-hidden="true" class="lens-flare pointer-events-none absolute -top-24 left-0 w-96 h-[160%] bg-gradient-to-r from-transparent via-cinema-gold/25 to-transparent blur-2xl"></div>
+
+      <div class="relative z-10 max-w-[960px] mx-auto px-gutter-md md:px-page-margin flex flex-col items-center text-center gap-8">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzx77ecw3vK7bCHckt-vJYwLVNLZ2NbDSCYHEkVwULhb2UqhkhL4KyE7ifm9v8QnbIcbCwt7yD1ViQFysjdwZuR_CWdPuFWr8EMcpo899FTWVlsdJhWHSjSRuLExKQqaTXuk-gNRCn8Lzth1C3ZmvE_H8oi0LpIKh8NtWaxrTYFUzRW8LRiAXjy6qTQ2RIkoQtGt_u051V22UNKpd5DicDFCOsSl0tWZUW_sssw0quixL-mbKSS2zXxpqKrac" alt="Ống sản phẩm VINALSTAR chính hãng" class="w-full max-w-md h-auto object-contain drop-shadow-[0_16px_32px_rgba(20,23,28,0.55)]" data-stitch-original-src="5bd1c7e2855652ac===../../images/vinalstar_tube_nobg.png">
+
+        <div class="flex flex-col gap-2">
+          <h2 data-design-text-token="headline-lg" class="font-cinema text-headline-lg-mobile md:text-headline-lg text-on-cinema-cobalt">Trải nghiệm VINALSTAR ngay.</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-cinema-cobalt">Giao hàng toàn quốc · Mua 2 Tặng 1.</p>
+        </div>
+
+        <form id="cinema-order-form" class="w-full max-w-md flex flex-col sm:flex-row gap-3">
+          <input id="cinema-phone" type="tel" inputmode="numeric" required aria-label="Nhập số điện thoại của bạn" placeholder="Nhập số điện thoại của bạn" class="flex-1 px-5 py-3.5 rounded-full bg-surface text-ink placeholder:text-ink-2 border border-line focus:outline-none focus:ring-2 focus:ring-cinema-gold">
+          <button type="submit" data-magnetic class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-cinema-gold text-on-cinema-gold font-label hover:opacity-90 transition duration-state-change whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Đặt mua</span>
+          </button>
+        </form>
+        <p id="cinema-order-feedback" role="status" class="hidden font-body text-body-sm text-on-cinema-cobalt bg-cinema-bg/50 px-4 py-2 rounded-DEFAULT"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- (8) Footer Cobalt có texture giọt nước + bọt khí + thanh vàng dưới cùng -->
+  <footer class="relative overflow-hidden bg-cinema-cobalt text-on-cinema-cobalt">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXc258pB6TQd27bednBXZh2yYvFczxDK_fsvn8_d4AbvFGn0Ou9170zrgnlAMyl6lOujwz8PmE3SkR2KEqE6TkQFvIokWklwqyZUbBnbqp2Vgpp80HgiOKyzxaIPSc_TfUDm_Q2FTF1cHp7jXnYHxUek3OmfLog4lMS90UhhHGes1ApXO_9NiMyqASy655wPbiurx1gV5N2rOgWOUacwlYv5dV48syTI9-cuDBcixmmvsXOBvrORQWvLLxm8Y" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-20" data-stitch-original-src="ce27f007e8d9abcb===../../images/visual_rain_beading.jpg">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+      <span class="cinema-bubble-1 absolute bottom-10 left-[22%] w-4 h-4 rounded-full bg-primary-soft/35 border border-surface/30"></span>
+      <span class="cinema-bubble-2 absolute bottom-6 left-[54%] w-6 h-6 rounded-full bg-primary-soft/25 border border-surface/25"></span>
+      <span class="cinema-bubble-3 absolute bottom-12 left-[82%] w-3.5 h-3.5 rounded-full bg-cinema-gold/35"></span>
+    </div>
+    <div class="relative z-10 max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-10 grid grid-cols-1 sm:grid-cols-3 gap-8">
+      <div class="flex flex-col gap-2">
+        <h3 data-design-text-token="title-md" class="font-cinema text-title-md text-on-cinema-cobalt uppercase">Sản phẩm</h3>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-cinema-cobalt/85">Viên sủi VINALSTAR 15 viên · 4g</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-cinema-cobalt/85">Combo Mua 2 Tặng 1</span>
+      </div>
+      <div class="flex flex-col gap-2">
+        <h3 data-design-text-token="title-md" class="font-cinema text-title-md text-on-cinema-cobalt uppercase">Thành phần</h3>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-cinema-cobalt/85">Sodium Bicarbonate · Fumaric Acid</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-cinema-cobalt/85">Sodium Lauryl Sulfate</span>
+      </div>
+      <div class="flex flex-col gap-2">
+        <h3 data-design-text-token="title-md" class="font-cinema text-title-md text-on-cinema-cobalt uppercase">Liên hệ</h3>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-cinema-cobalt/85">Tòa nhà Công nghệ Sạch, Hà Nội</span>
+        <a href="tel:1900888686" data-design-text-token="body-sm" class="font-body text-body-sm text-on-cinema-cobalt hover:text-cinema-gold tabular-nums">Hotline: 1900 888 686</a>
+      </div>
+    </div>
+    <div class="relative z-10 bg-cinema-gold text-on-cinema-gold py-4">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-4">
+        <a href="tel:1900888686" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-cinema-cobalt text-on-cinema-cobalt font-label">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Cần hỗ trợ?</span>
+        </a>
+        <div class="flex flex-col items-center text-center gap-1">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAiim7gP5IeCXapr_-F7F0BClx2uNe30kkN40kowhGEoodRvfRI8AKaR6TRmyaXhRax1whZ--5jRnj7c2JaxYw8v35ocZm0cMnnn69TDsrnDMYBfVaPh0IOMBU3-YTFavLl6h4VbNMP5mWmjD1Ia6_o1ETSDV42DqQXoTqgzQJ9Nw6o3FIMbYh4-XQwOhYWy0Igi_p4iJ61morcstJ6i_qHVRdChrtxect3bE0EPOyi2K3lkCyrfeT4S9Yu8P8ra005vcid" alt="VINALSTAR" class="h-9 w-auto object-contain block" data-stitch-original-src="1b3441e1ed12c0f0===../../images/vinalstar_logo_transparent.png">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">© 2026 VINALSTAR Việt Nam. Bảo lưu mọi quyền.</span>
+        </div>
+        <a href="tel:1900888686" data-design-text-token="label-md" class="font-label text-label-md tabular-nums">1900 888 686</a>
+      </div>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="d80e802a99ee1e46===../../images/vinalstar_label_wrap.jpg|||a68e2f9039bed25f===../../images/real_tablet_cutout.png">
+    (function () {
+      // 1. Preloader (fast smooth dismiss so page is ready immediately)
+      var preloader = document.getElementById('cinema-preloader');
+      var bar = document.getElementById('preloader-bar');
+      var pct = document.getElementById('preloader-pct');
+      var progress = 0;
+      var timer = setInterval(function () {
+        progress += 25;
+        if (bar) bar.style.width = Math.min(progress, 100) + '%';
+        if (pct) pct.textContent = Math.min(progress, 100) + '%';
+        if (progress >= 100) {
+          clearInterval(timer);
+          if (preloader) {
+            preloader.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(function () { preloader.style.display = 'none'; }, 400);
+          }
+        }
+      }, 60);
+
+      // 2. Custom Water-Droplet Cursor
+      var cursor = document.getElementById('droplet-cursor');
+      if (cursor && window.matchMedia('(pointer: fine)').matches) {
+        window.addEventListener('mousemove', function (e) {
+          cursor.style.transform = 'translate(' + e.clientX + 'px, ' + e.clientY + 'px) translate(-50%, -50%)';
+        });
+      }
+
+      // 3. Magnetic Buttons
+      document.querySelectorAll('[data-magnetic]').forEach(function (el) {
+        el.addEventListener('mousemove', function (e) {
+          var rect = el.getBoundingClientRect();
+          var x = (e.clientX - rect.left - rect.width / 2) * 0.22;
+          var y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+          el.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+        });
+        el.addEventListener('mouseleave', function () {
+          el.style.transform = 'translate(0px, 0px)';
+        });
+      });
+
+      // 4. 3D Hover Tilt on Gallery Cards
+      document.querySelectorAll('.tilt-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          var rect = card.getBoundingClientRect();
+          var rx = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
+          var ry = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+          card.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+        });
+        card.addEventListener('mouseleave', function () {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+        });
+      });
+
+      // 5. Before / After Wiper Slider
+      var range = document.getElementById('wiper-range');
+      var clip = document.getElementById('before-clip');
+      var handle = document.getElementById('wiper-handle');
+      if (range && clip && handle) {
+        range.addEventListener('input', function () {
+          var v = range.value + '%';
+          clip.style.width = v;
+          handle.style.left = v;
+        });
+      }
+
+      // 6. Ambient Rain Sound Synth (Default OFF, Web Audio API)
+      var audioBtn = document.getElementById('audio-toggle-btn');
+      var audioIcon = document.getElementById('audio-icon');
+      var audioLabel = document.getElementById('audio-label');
+      var audioCtx = null;
+      var noiseNode = null;
+      var isPlaying = false;
+      if (audioBtn) {
+        audioBtn.addEventListener('click', function () {
+          isPlaying = !isPlaying;
+          audioBtn.setAttribute('aria-pressed', String(isPlaying));
+          if (isPlaying) {
+            if (audioIcon) audioIcon.textContent = 'volume_up';
+            if (audioLabel) audioLabel.textContent = 'Âm thanh: Bật';
+            try {
+              var AC = window.AudioContext || window.webkitAudioContext;
+              if (!audioCtx && AC) audioCtx = new AC();
+              if (audioCtx) {
+                var bufferSize = audioCtx.sampleRate * 2;
+                var buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                var data = buffer.getChannelData(0);
+                for (var i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * 0.04;
+                noiseNode = audioCtx.createBufferSource();
+                noiseNode.buffer = buffer;
+                noiseNode.loop = true;
+                var filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 650;
+                noiseNode.connect(filter);
+                filter.connect(audioCtx.destination);
+                noiseNode.start();
+              }
+            } catch (err) {}
+          } else {
+            if (audioIcon) audioIcon.textContent = 'volume_off';
+            if (audioLabel) audioLabel.textContent = 'Âm thanh: Tắt';
+            try { if (noiseNode) { noiseNode.stop(); noiseNode = null; } } catch (err) {}
+          }
+        });
+      }
+
+      // 7. Three.js Horizontal VINALSTAR Tube + Separate Cap + 5 Tablets + 5s GSAP Timeline
+      window.addEventListener('load', function () {
+        var canvas = document.getElementById('three-tube-canvas');
+        var stage = document.getElementById('tube-3d-stage');
+        var tapBtn = document.getElementById('tap-to-open-btn');
+        var replayBtn = document.getElementById('replay-tube-btn');
+        var glowAura = document.getElementById('tube-glow-aura');
+        var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (window.THREE && canvas) {
+          var w = canvas.clientWidth || 640;
+          var h = Math.max(canvas.clientHeight || 440, 1);
+          var isLowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || window.innerWidth < 640;
+          var scene = new THREE.Scene();
+          var camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
+          camera.position.set(0.65, 0.38, 4.95);
+          camera.lookAt(-0.1, -0.02, 0);
+
+          var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: !isLowPower });
+          renderer.setSize(w, h);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isLowPower ? 1.25 : 2));
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 1.12;
+          renderer.shadowMap.enabled = true;
+          renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+          // Procedural Dark Studio HDRI Environment for glossy plastic reflections
+          var pmrem = new THREE.PMREMGenerator(renderer);
+          var envScene = new THREE.Scene();
+          envScene.background = new THREE.Color(0x0F2150);
+          var strip1 = new THREE.Mesh(
+            new THREE.PlaneGeometry(6, 1.8),
+            new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+          );
+          strip1.position.set(-2, 4, 2);
+          strip1.lookAt(0, 0, 0);
+          envScene.add(strip1);
+          var strip2 = new THREE.Mesh(
+            new THREE.PlaneGeometry(5, 1.5),
+            new THREE.MeshBasicMaterial({ color: 0x3B82F6, side: THREE.DoubleSide })
+          );
+          strip2.position.set(0, 1.5, -4);
+          strip2.lookAt(0, 0, 0);
+          envScene.add(strip2);
+          scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+          pmrem.dispose();
+
+          // Studio Lights: 1 Top-Left Main Key Light + Cobalt Rear Rim Light
+          scene.add(new THREE.AmbientLight(0xdbeafe, 0.45));
+          var rimSweep = new THREE.DirectionalLight(0xffffff, 2.2);
+          rimSweep.position.set(-3.8, 4.2, 3.2);
+          rimSweep.castShadow = true;
+          rimSweep.shadow.mapSize.width = isLowPower ? 1024 : 2048;
+          rimSweep.shadow.mapSize.height = isLowPower ? 1024 : 2048;
+          rimSweep.shadow.bias = -0.0005;
+          scene.add(rimSweep);
+
+          var cobaltRim = new THREE.PointLight(0x1E3F94, 3.4, 16);
+          cobaltRim.position.set(0.4, 1.6, -2.8);
+          scene.add(cobaltRim);
+
+          // Dark Glossy Reflective Navy Table
+          var floorGeo = new THREE.PlaneGeometry(16, 10);
+          var floorMat = new THREE.MeshPhysicalMaterial({
+            color: 0x0F2150,
+            metalness: 0.35,
+            roughness: 0.16,
+            clearcoat: 0.9,
+            clearcoatRoughness: 0.12,
+            transparent: true,
+            opacity: 0.78
+          });
+          var floor = new THREE.Mesh(floorGeo, floorMat);
+          floor.rotation.x = -Math.PI / 2;
+          floor.position.y = -1.25;
+          floor.receiveShadow = true;
+          scene.add(floor);
+
+          // Load Real Attached Label Texture & Real Tablet Texture
+          var texLoader = new THREE.TextureLoader();
+          var realLabelTex = texLoader.load('https://lh3.googleusercontent.com/aida/ALJJyrBAEjOWr8jo9f8LND2fnhNiXnK-7z-_vYt-19Dp7unjz3qWfP-Ak7fNlZeLhm6jcBV0AJQeua6VLvnIl9w3TUh8FYSy39F1DEu-R4A0leoPWr6Kdip2jHXyaEDmcibJ4zUN-WXYgGgTNhlKulLsFabF2Ht3rpZjpnMSAg4x1vpi_vVhMviwKpU9YFpHW0sC9w6MlcDEmjrJ8zO3kaQoA44PfYkHXD93XjRoO3EbbaZZDD7Ykh3RP9ozpmuM4ZFY');
+          realLabelTex.center.set(0.5, 0.5);
+          realLabelTex.rotation = -Math.PI / 2;
+          realLabelTex.encoding = THREE.sRGBEncoding || 3001;
+          var tabletTex = texLoader.load('https://lh3.googleusercontent.com/aida/ALJJyrBomGUQlhB4-Vp90PTjWhQPNKDruhOzijfwKZaUIuVsVvHwDWJS7V4htdttdToCkuDN9RnORbh8nKeUS4cwBvLZOr6ycH_dx6c7ItqW4LDozZAG-3TETB4zbY0TTG7YQGk98UVjQgFEMZ3qYyJN-3-DFILviPTYaYM04psg8-lhaCKIequLveL3HCSbIExT_B3VaVdZBCEITo06aLj0K-FX5IvOF0lLnFwEdHamF5rqCwbjS3KYaiG354Of9w');
+
+          // Horizontal Tube Group
+          var tubeGroup = new THREE.Group();
+          tubeGroup.position.set(-0.4, 0.05, 0);
+
+          // 1. Inner Translucent White Plastic Tube Body
+          var plasticMat = new THREE.MeshPhysicalMaterial({
+            color: 0xFFFFFF,
+            roughness: 0.18,
+            metalness: 0.02,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.12,
+            transparent: true,
+            opacity: 0.88
+          });
+          var innerTube = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.55, 0.55, 2.75, 56, 1, false),
+            plasticMat
+          );
+          innerTube.rotation.z = -Math.PI / 2;
+          innerTube.castShadow = true;
+          tubeGroup.add(innerTube);
+
+          // 2. Wrapped Real Label Sleeve (uses exact attached VINALSTAR label image)
+          var labelGeo = new THREE.CylinderGeometry(0.562, 0.562, 2.28, 64, 1, true);
+          labelGeo.rotateY(Math.PI);
+          var labelMat = new THREE.MeshPhysicalMaterial({
+            color: 0xffffff,
+            map: realLabelTex,
+            roughness: 0.24,
+            metalness: 0.05,
+            clearcoat: 0.85,
+            clearcoatRoughness: 0.15
+          });
+          var labelMesh = new THREE.Mesh(labelGeo, labelMat);
+          labelMesh.rotation.z = -Math.PI / 2;
+          labelMesh.castShadow = true;
+          tubeGroup.add(labelMesh);
+
+          // 3. Raised Mouth Neck & Lip Collar (Right End)
+          var pureWhiteMat = new THREE.MeshPhysicalMaterial({
+            color: 0xFFFFFF,
+            roughness: 0.2,
+            metalness: 0.02,
+            clearcoat: 0.9,
+            clearcoatRoughness: 0.14
+          });
+          var neckLip = new THREE.Mesh(
+            new THREE.TorusGeometry(0.56, 0.055, 20, 48),
+            pureWhiteMat
+          );
+          neckLip.rotation.y = Math.PI / 2;
+          neckLip.position.x = 1.38;
+          tubeGroup.add(neckLip);
+
+          // 4. Separate Pure White Ribbed Cap (Right Mouth)
+          var capGroup = new THREE.Group();
+          capGroup.position.set(1.48, 0, 0);
+          var capCore = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.64, 0.64, 0.28, 48),
+            pureWhiteMat
+          );
+          capCore.rotation.z = -Math.PI / 2;
+          capCore.castShadow = true;
+          capGroup.add(capCore);
+          // 16 vertical grip ribs around the white cap
+          var ribGeo = new THREE.BoxGeometry(0.24, 0.045, 0.045);
+          for (var r = 0; r < 16; r++) {
+            var angle = (r / 16) * Math.PI * 2;
+            var rib = new THREE.Mesh(ribGeo, pureWhiteMat);
+            rib.position.set(0, Math.cos(angle) * 0.64, Math.sin(angle) * 0.64);
+            rib.rotation.x = angle;
+            capGroup.add(rib);
+          }
+          tubeGroup.add(capGroup);
+
+          scene.add(tubeGroup);
+
+          // 5 Cobalt-Blue (#1E3F94) Effervescent Tablets with real thickness & speckled surface
+          var tabConfigs = [
+            { size: 0.25, endPos: [1.55, -1.16, 0.45], arcY: 0.35, spin: 0.04 },
+            { size: 0.22, endPos: [2.15, -1.16, -0.25], arcY: 0.85, spin: 0.06 },
+            { size: 0.20, endPos: [1.15, 0.55, 0.65], arcY: 0.95, spin: 0.05 },
+            { size: 0.23, endPos: [2.45, -1.16, 0.75], arcY: 0.65, spin: 0.07 },
+            { size: 0.27, endPos: [0.65, -0.15, 1.85], arcY: 0.5, spin: 0.03 }
+          ];
+          var tablets = [];
+          tabConfigs.forEach(function (cfg, idx) {
+            var tGeo = new THREE.CylinderGeometry(cfg.size, cfg.size, 0.11, 36);
+            var tMat = new THREE.MeshPhysicalMaterial({
+              color: 0x1E3F94,
+              map: tabletTex,
+              roughness: 0.32,
+              metalness: 0.08,
+              clearcoat: 0.65,
+              clearcoatRoughness: 0.22
+            });
+            var tab = new THREE.Mesh(tGeo, tMat);
+            tab.position.set(0.95 - idx * 0.12, 0, 0);
+            tab.rotation.x = Math.PI / 2;
+            tab.scale.set(0.01, 0.01, 0.01);
+            tab.castShadow = true;
+            tab.userData = { cfg: cfg, idx: idx, hoverOffset: 0 };
+            scene.add(tab);
+            tablets.push(tab);
+          });
+
+          // Golden Sparkle & Cool Mist Particles
+          var partCount = 24;
+          var partGeo = new THREE.BufferGeometry();
+          var partPos = new Float32Array(partCount * 3);
+          for (var p = 0; p < partCount; p++) {
+            partPos[p * 3] = 1.2 + Math.random() * 2.2;
+            partPos[p * 3 + 1] = -1.0 + Math.random() * 2.0;
+            partPos[p * 3 + 2] = (Math.random() - 0.5) * 1.8;
+          }
+          partGeo.setAttribute('position', new THREE.BufferAttribute(partPos, 3));
+          var partMat = new THREE.PointsMaterial({ color: 0xF0C23B, size: 0.06, transparent: true, opacity: 0 });
+          var particles = new THREE.Points(partGeo, partMat);
+          scene.add(particles);
+
+          // GSAP 5-Second Auto-Open & 5-Tablet Launch Timeline
+          var timeline = null;
+          var hasPlayed = false;
+
+          var buildAndPlayTimeline = function () {
+            if (!window.gsap) return;
+            if (timeline) timeline.kill();
+            hasPlayed = true;
+            if (tapBtn) tapBtn.classList.add('opacity-0', 'pointer-events-none');
+            if (glowAura) glowAura.style.transform = 'scale(1)';
+
+            // Reset states
+            tubeGroup.rotation.set(0, 0, 0);
+            capGroup.position.set(1.48, 0, 0);
+            capGroup.rotation.set(0, 0, 0);
+            camera.position.set(0.2, 0.45, 5.4);
+            partMat.opacity = 0;
+            tablets.forEach(function (tb) {
+              tb.position.set(1.15, 0, 0);
+              tb.scale.set(0.01, 0.01, 0.01);
+            });
+
+            if (reducedMotion) {
+              capGroup.position.set(2.35, -0.95, 0.4);
+              tablets.forEach(function (tb) {
+                var c = tb.userData.cfg;
+                tb.position.set(c.endPos[0], c.endPos[1], c.endPos[2]);
+                tb.scale.set(1, 1, 1);
+              });
+              partMat.opacity = 0.7;
+              return;
+            }
+
+            timeline = gsap.timeline();
+            // (1) Tube wobble & rim light sweep (0s - 0.8s)
+            timeline.to(tubeGroup.rotation, { z: 0.05, duration: 0.14, yoyo: true, repeat: 3, ease: 'power1.inOut' }, 0);
+            timeline.to(rimSweep.position, { x: 3.5, duration: 0.85, ease: 'power2.inOut' }, 0);
+
+            // (2) Cap twists, pops off + camera zoom in + slow-mo + glow expand (0.8s - 1.9s)
+            timeline.to(camera.position, { x: 1.0, y: 0.35, z: 4.35, duration: 0.7, ease: 'power2.out' }, 0.75);
+            timeline.to(capGroup.rotation, { x: Math.PI * 2.5, z: -0.45, duration: 0.85, ease: 'power2.out' }, 0.8);
+            timeline.to(capGroup.position, {
+              x: 2.55,
+              y: 0.55,
+              z: 0.45,
+              duration: 0.55,
+              ease: 'power2.out',
+              onStart: function () {
+                if (glowAura) glowAura.style.transform = 'scale(1.35)';
+              }
+            }, 0.95);
+            timeline.to(capGroup.position, { y: -1.05, duration: 0.55, ease: 'bounce.out' }, 1.5);
+
+            // (3) 5 Tablets launch 0.25s apart with distinct arcs (1.4s - 3.6s)
+            tablets.forEach(function (tb, idx) {
+              var c = tb.userData.cfg;
+              var startT = 1.35 + idx * 0.25;
+              timeline.to(tb.scale, { x: 1, y: 1, z: 1, duration: 0.2, ease: 'back.out(1.7)' }, startT);
+              timeline.to(tb.position, { x: c.endPos[0], z: c.endPos[2], duration: 1.15, ease: 'power2.out' }, startT);
+              timeline.to(tb.position, { y: c.arcY, duration: 0.45, ease: 'power2.out' }, startT);
+              timeline.to(tb.position, { y: c.endPos[1], duration: 0.75, ease: 'bounce.out' }, startT + 0.45);
+            });
+
+            // (4) Camera pulls back + golden particles appear (3.2s - 4.8s)
+            timeline.to(camera.position, { x: 0.2, y: 0.45, z: 5.4, duration: 1.2, ease: 'power2.inOut' }, 3.2);
+            timeline.to(partMat, { opacity: 0.85, duration: 0.9 }, 3.0);
+          };
+
+          // Trigger once on ScrollTrigger enter
+          if (window.gsap && window.ScrollTrigger) {
+            gsap.registerPlugin(ScrollTrigger);
+            ScrollTrigger.create({
+              trigger: '#scene-3d',
+              start: 'top 65%',
+              once: true,
+              onEnter: function () { if (!hasPlayed) buildAndPlayTimeline(); }
+            });
+          }
+
+          if (tapBtn) tapBtn.addEventListener('click', buildAndPlayTimeline);
+          if (replayBtn) replayBtn.addEventListener('click', buildAndPlayTimeline);
+
+          // Drag to rotate tube + Hover tablet bounce (Raycaster)
+          var dragging = false;
+          var prevX = 0;
+          var prevY = 0;
+          var raycaster = new THREE.Raycaster();
+          var mouse = new THREE.Vector2(-99, -99);
+
+          canvas.addEventListener('pointerdown', function (e) { dragging = true; prevX = e.clientX; prevY = e.clientY; });
+          window.addEventListener('pointerup', function () { dragging = false; });
+          canvas.addEventListener('pointermove', function (e) {
+            var rect = canvas.getBoundingClientRect();
+            mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+            if (dragging) {
+              tubeGroup.rotation.y += (e.clientX - prevX) * 0.009;
+              tubeGroup.rotation.x += (e.clientY - prevY) * 0.005;
+              prevX = e.clientX;
+              prevY = e.clientY;
+            }
+          });
+
+          var animate = function () {
+            requestAnimationFrame(animate);
+            if (!reducedMotion) {
+              raycaster.setFromCamera(mouse, camera);
+              var hits = raycaster.intersectObjects(tablets);
+              var hitObj = hits.length > 0 ? hits[0].object : null;
+
+              tablets.forEach(function (tb) {
+                var c = tb.userData.cfg;
+                tb.rotation.z += c.spin * 0.35;
+                var targetHover = (tb === hitObj) ? 0.28 : 0;
+                tb.userData.hoverOffset += (targetHover - tb.userData.hoverOffset) * 0.14;
+                if (hasPlayed && (!timeline || !timeline.isActive())) {
+                  tb.position.y = c.endPos[1] + tb.userData.hoverOffset;
+                }
+              });
+              particles.rotation.y += 0.002;
+            }
+            renderer.render(scene, camera);
+          };
+          animate();
+        }
+
+        // 8. Lenis Smooth Scroll + GSAP ScrollTrigger
+        if (window.Lenis && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          var lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+          function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+          requestAnimationFrame(raf);
+        }
+
+        if (window.gsap && window.ScrollTrigger) {
+          gsap.registerPlugin(ScrollTrigger);
+          gsap.to('#hero-rain-layer', {
+            opacity: 0.1,
+            scrollTrigger: { trigger: '#scene-hero', start: 'top top', end: 'bottom top', scrub: true }
+          });
+          document.querySelectorAll('.count-num').forEach(function (numEl) {
+            var target = Number(numEl.getAttribute('data-target') || 0);
+            ScrollTrigger.create({
+              trigger: '#scene-metrics',
+              start: 'top 80%',
+              once: true,
+              onEnter: function () {
+                var obj = { val: 0 };
+                gsap.to(obj, {
+                  val: target,
+                  duration: 1.4,
+                  ease: 'power2.out',
+                  onUpdate: function () { numEl.textContent = Math.round(obj.val); }
+                });
+              }
+            });
+          });
+        }
+
+        // 8b. "Câu chuyện viên sủi" — 3-Chapter Pinned Scrollytelling Canvas & ScrollTrigger
+        var storyCanvas = document.getElementById('story-canvas');
+        var storyWrapper = document.getElementById('story-scrolly-wrapper');
+        var storyPinned = document.getElementById('story-pinned-stage');
+        var storyFill = document.getElementById('story-progress-fill');
+        var chCopies = [
+          document.getElementById('story-chapter-1-copy'),
+          document.getElementById('story-chapter-2-copy'),
+          document.getElementById('story-chapter-3-copy')
+        ];
+        var storyFinalCta = document.getElementById('story-final-cta');
+        var stepBtns = document.querySelectorAll('.story-step-btn');
+
+        if (storyCanvas && storyWrapper && storyPinned && !reducedMotion) {
+          var sCtx = storyCanvas.getContext('2d');
+          var sW = 640;
+          var sH = 380;
+          var currentProgress = 0;
+
+          var resizeStoryCanvas = function () {
+            var rect = storyCanvas.parentElement.getBoundingClientRect();
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            sW = Math.max(rect.width || 640, 280);
+            sH = Math.max(rect.height || 360, 240);
+            storyCanvas.width = Math.round(sW * dpr);
+            storyCanvas.height = Math.round(sH * dpr);
+            sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          };
+          resizeStoryCanvas();
+          window.addEventListener('resize', function () {
+            resizeStoryCanvas();
+            renderStoryFrame(currentProgress);
+          });
+
+          var clamp01 = function (v) { return Math.max(0, Math.min(1, v)); };
+          var lerp = function (a, b, t) { return a + (b - a) * t; };
+
+          // Deterministic micro-bubble & droplet seeds for smooth scrub
+          var bubbleSeeds = [];
+          for (var bs = 0; bs < 28; bs++) {
+            bubbleSeeds.push({
+              xOff: ((bs * 37) % 100) / 100 - 0.5,
+              speed: 0.6 + ((bs * 19) % 10) * 0.08,
+              r: 2 + ((bs * 13) % 5)
+            });
+          }
+
+          var drawTablet = function (ctx, cx, cy, rx, ry, tilt, alpha) {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.translate(cx, cy);
+            ctx.rotate(tilt);
+            // Soft drop shadow
+            ctx.fillStyle = 'rgba(15, 33, 80, 0.18)';
+            ctx.beginPath();
+            ctx.ellipse(0, ry + 7, rx * 0.9, ry * 0.35, 0, 0, Math.PI * 2);
+            ctx.fill();
+            // Rim thickness
+            ctx.fillStyle = '#0F2150';
+            ctx.beginPath();
+            ctx.ellipse(0, 5, rx, ry, 0, 0, Math.PI * 2);
+            ctx.fill();
+            // Cobalt top face
+            var grad = ctx.createLinearGradient(-rx, -ry, rx, ry);
+            grad.addColorStop(0, '#3B82F6');
+            grad.addColorStop(0.5, '#1E3F94');
+            grad.addColorStop(1, '#0F2150');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+            ctx.fill();
+            // Glossy highlight ring
+            ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.ellipse(0, -1, rx * 0.78, ry * 0.78, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          };
+
+          var renderStoryFrame = function (p) {
+            currentProgress = p;
+            sCtx.clearRect(0, 0, sW, sH);
+
+            // Subtle light studio backdrop grid/glow
+            var bgGrad = sCtx.createRadialGradient(sW * 0.5, sH * 0.48, 20, sW * 0.5, sH * 0.48, sW * 0.65);
+            bgGrad.addColorStop(0, 'rgba(30, 63, 148, 0.08)');
+            bgGrad.addColorStop(1, 'rgba(242, 244, 247, 0.0)');
+            sCtx.fillStyle = bgGrad;
+            sCtx.fillRect(0, 0, sW, sH);
+
+            // --- CHAPTER 1 (0.00 -> 0.34) & DROP TRANSITION (0.30 -> 0.38) ---
+            if (p < 0.38) {
+              var c1 = clamp01(p / 0.32);
+              var fadeOut1 = p > 0.30 ? 1 - clamp01((p - 0.30) / 0.08) : 1;
+              var zoomT = clamp01(c1 / 0.45);
+              var lineT = clamp01((c1 - 0.35) / 0.35);
+              var dropT = clamp01((p - 0.30) / 0.08);
+
+              // 4 side tablets fade out as camera focuses on center tablet
+              var sideAlpha = (1 - zoomT * 0.85) * fadeOut1;
+              var baseY = sH * 0.56;
+              var spacing = Math.min(sW * 0.14, 78);
+              [-2, -1, 1, 2].forEach(function (offset) {
+                var tx = sW * 0.5 + offset * spacing * (1 + zoomT * 0.3);
+                drawTablet(sCtx, tx, baseY, 22, 11, 0, sideAlpha);
+              });
+
+              // Center hero tablet floats up, zooms & rotates, then drops down into Ch2
+              var heroX = lerp(sW * 0.5, sW * 0.34, lineT) * (1 - dropT) + (sW * 0.5) * dropT;
+              var heroY = lerp(baseY, sH * 0.42, zoomT) + dropT * (sH * 0.25);
+              var heroRx = lerp(24, 38, zoomT) * (1 - dropT * 0.35);
+              var heroRy = lerp(12, 20, zoomT) * (1 - dropT * 0.35);
+              var heroTilt = Math.sin(c1 * Math.PI * 2) * 0.12;
+              drawTablet(sCtx, heroX, heroY, heroRx, heroRy, heroTilt, 1);
+
+              // Gold line & 4L Jerrycan + Counter ("1 viên = 4 lít" -> "15 viên = 60 lít")
+              if (lineT > 0.02 && fadeOut1 > 0.02) {
+                sCtx.save();
+                sCtx.globalAlpha = lineT * fadeOut1;
+                var canX = sW * 0.72;
+                var canY = sH * 0.48;
+                // Gold dashed connector
+                sCtx.strokeStyle = '#F0C23B';
+                sCtx.lineWidth = 3;
+                sCtx.setLineDash([6, 5]);
+                sCtx.beginPath();
+                sCtx.moveTo(heroX + heroRx + 8, heroY);
+                sCtx.lineTo(lerp(heroX + heroRx + 8, canX - 46, lineT), canY);
+                sCtx.stroke();
+                sCtx.setLineDash([]);
+
+                // Jerrycan 4L illustration
+                sCtx.fillStyle = '#0F2150';
+                sCtx.beginPath();
+                sCtx.roundRect(canX - 38, canY - 46, 76, 92, 12);
+                sCtx.fill();
+                // Handle cutout & cap
+                sCtx.fillStyle = '#F0C23B';
+                sCtx.fillRect(canX - 24, canY - 56, 22, 12);
+                sCtx.fillStyle = '#1E3F94';
+                sCtx.beginPath();
+                sCtx.roundRect(canX - 30, canY - 22, 60, 48, 6);
+                sCtx.fill();
+                sCtx.fillStyle = '#FFFFFF';
+                sCtx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+                sCtx.textAlign = 'center';
+                sCtx.fillText('4L', canX, canY + 8);
+
+                // Animated Ratio Counter Pill
+                var showSixty = c1 > 0.72;
+                var labelText = showSixty ? '15 viên = 60 lít' : '1 viên = 4 lít';
+                sCtx.fillStyle = '#0F2150';
+                sCtx.beginPath();
+                sCtx.roundRect(sW * 0.5 - 88, sH * 0.11, 176, 36, 18);
+                sCtx.fill();
+                sCtx.strokeStyle = '#F0C23B';
+                sCtx.lineWidth = 1.5;
+                sCtx.stroke();
+                sCtx.fillStyle = '#F0C23B';
+                sCtx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+                sCtx.fillText(labelText, sW * 0.5, sH * 0.11 + 23);
+                sCtx.restore();
+              }
+            }
+
+            // --- CHAPTER 2 (0.34 -> 0.68): Glass Beaker, Fizzing Bubbles, Cobalt Diffusion, 5->0 Countdown ---
+            if (p >= 0.32 && p < 0.72) {
+              var c2 = clamp01((p - 0.34) / 0.32);
+              var fadeIn2 = clamp01((p - 0.32) / 0.06);
+              var fadeOut2 = p > 0.65 ? 1 - clamp01((p - 0.65) / 0.07) : 1;
+              var alpha2 = fadeIn2 * fadeOut2;
+
+              sCtx.save();
+              sCtx.globalAlpha = alpha2;
+              var gx = sW * 0.5;
+              var gw = Math.min(sW * 0.36, 170);
+              var gh = Math.min(sH * 0.64, 210);
+              var gy = sH * 0.54 - gh * 0.5;
+
+              // Liquid fill inside glass (clear -> rich cobalt #1E3F94)
+              var waterTop = gy + gh * 0.22;
+              var waterH = gh * 0.78 - 6;
+              var liqGrad = sCtx.createLinearGradient(gx, waterTop, gx, gy + gh);
+              var rCol = Math.round(lerp(219, 30, c2));
+              var gCol = Math.round(lerp(234, 63, c2));
+              var bCol = Math.round(lerp(254, 148, c2));
+              liqGrad.addColorStop(0, 'rgba(' + rCol + ',' + gCol + ',' + bCol + ', 0.78)');
+              liqGrad.addColorStop(1, 'rgba(15, 33, 80, ' + lerp(0.2, 0.92, c2) + ')');
+              sCtx.fillStyle = liqGrad;
+              sCtx.beginPath();
+              sCtx.roundRect(gx - gw * 0.5 + 5, waterTop, gw - 10, waterH, [0, 0, 14, 14]);
+              sCtx.fill();
+
+              // Dissolving tablet at bottom (shrinks as c2 -> 1)
+              if (c2 < 0.88) {
+                var tabScale = 1 - c2 * 0.9;
+                var tabY = lerp(waterTop + 14, gy + gh - 24, Math.min(1, c2 * 2.4));
+                drawTablet(sCtx, gx, tabY, 24 * tabScale, 11 * tabScale, c2 * 0.4, 1 - c2 * 0.8);
+              }
+
+              // Effervescent micro-bubbles rising & settling at top
+              bubbleSeeds.forEach(function (b, i) {
+                var progressB = (c2 * b.speed * 1.8 + i * 0.04) % 1;
+                var bx = gx + b.xOff * (gw - 28);
+                var by = lerp(gy + gh - 22, waterTop + 6, progressB);
+                var bAlpha = c2 > 0.85 ? (1 - (c2 - 0.85) / 0.15) * 0.7 : 0.85;
+                sCtx.fillStyle = 'rgba(255, 255, 255, ' + bAlpha + ')';
+                sCtx.beginPath();
+                sCtx.arc(bx, by, b.r * (0.7 + c2 * 0.4), 0, Math.PI * 2);
+                sCtx.fill();
+              });
+
+              // Glass Beaker Outline
+              sCtx.strokeStyle = 'rgba(15, 33, 80, 0.45)';
+              sCtx.lineWidth = 3;
+              sCtx.beginPath();
+              sCtx.roundRect(gx - gw * 0.5, gy, gw, gh, [4, 4, 18, 18]);
+              sCtx.stroke();
+
+              // 5 -> 0 Second Countdown Badge
+              var secs = Math.max(0, Math.ceil(5 * (1 - clamp01(c2 / 0.9))));
+              sCtx.fillStyle = '#0F2150';
+              sCtx.beginPath();
+              sCtx.roundRect(sW * 0.5 - 64, sH * 0.09, 128, 36, 18);
+              sCtx.fill();
+              sCtx.fillStyle = '#F0C23B';
+              sCtx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+              sCtx.textAlign = 'center';
+              sCtx.fillText(secs + ' giây hòa tan', sW * 0.5, sH * 0.09 + 23);
+              sCtx.restore();
+            }
+
+            // --- CHAPTER 3 (0.66 -> 1.00): Bubbles -> Droplets, Wiper Sweep, Crystal Clear + Shield ---
+            if (p >= 0.66) {
+              var c3 = clamp01((p - 0.66) / 0.34);
+              var fadeIn3 = clamp01((p - 0.66) / 0.06);
+              sCtx.save();
+              sCtx.globalAlpha = fadeIn3;
+
+              // Windshield frame
+              var wx = sW * 0.12;
+              var wy = sH * 0.16;
+              var ww = sW * 0.76;
+              var wh = sH * 0.68;
+              var glassGrad = sCtx.createLinearGradient(wx, wy, wx + ww, wy + wh);
+              glassGrad.addColorStop(0, '#0F2150');
+              glassGrad.addColorStop(0.55, '#1E3F94');
+              glassGrad.addColorStop(1, '#0F2150');
+              sCtx.fillStyle = glassGrad;
+              sCtx.beginPath();
+              sCtx.roundRect(wx, wy, ww, wh, 16);
+              sCtx.fill();
+
+              // Wiper sweep angle (sweeps across from left to right during c3 0.18 -> 0.68)
+              var sweepT = clamp01((c3 - 0.18) / 0.5);
+              var wiperAngle = lerp(-Math.PI * 0.82, -Math.PI * 0.18, sweepT);
+              var pivotX = wx + ww * 0.5;
+              var pivotY = wy + wh - 6;
+              var bladeLen = wh * 0.88;
+
+              // Droplets on glass (beading & rolling off as wiper passes)
+              bubbleSeeds.forEach(function (b, idx) {
+                var dx = wx + 28 + ((idx * 53) % (ww - 56));
+                var dy = wy + 28 + ((idx * 37) % (wh - 64));
+                var dAngle = Math.atan2(dy - pivotY, dx - pivotX);
+                var wiped = dAngle < wiperAngle;
+                if (!wiped) {
+                  // Unwiped micro-droplet
+                  sCtx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+                  sCtx.beginPath();
+                  sCtx.arc(dx, dy, b.r + 1.5, 0, Math.PI * 2);
+                  sCtx.fill();
+                } else if (c3 < 0.82) {
+                  // Gathered spherical bead rolling down & fading out
+                  var roll = clamp01((c3 - 0.35) / 0.45);
+                  sCtx.fillStyle = 'rgba(147, 197, 253, ' + (1 - roll) * 0.85 + ')';
+                  sCtx.beginPath();
+                  sCtx.arc(dx, dy + roll * 38, b.r * 1.1, 0, Math.PI * 2);
+                  sCtx.fill();
+                }
+              });
+
+              // Crystal-clear specular gleam after wiper passes
+              if (sweepT > 0.35) {
+                var gleamAlpha = clamp01((sweepT - 0.35) / 0.65) * 0.28;
+                sCtx.fillStyle = 'rgba(255, 255, 255, ' + gleamAlpha + ')';
+                sCtx.beginPath();
+                sCtx.moveTo(wx + ww * 0.15, wy);
+                sCtx.lineTo(wx + ww * 0.38, wy);
+                sCtx.lineTo(wx + ww * 0.18, wy + wh);
+                sCtx.lineTo(wx + ww * 0.02, wy + wh);
+                sCtx.closePath();
+                sCtx.fill();
+              }
+
+              // Wiper blade arm
+              sCtx.strokeStyle = '#F0C23B';
+              sCtx.lineWidth = 4;
+              sCtx.lineCap = 'round';
+              sCtx.beginPath();
+              sCtx.moveTo(pivotX, pivotY);
+              sCtx.lineTo(pivotX + Math.cos(wiperAngle) * bladeLen, pivotY + Math.sin(wiperAngle) * bladeLen);
+              sCtx.stroke();
+
+              // Shield Badge overlay at end of Chapter 3
+              if (c3 > 0.68) {
+                var shAlpha = clamp01((c3 - 0.68) / 0.22);
+                sCtx.globalAlpha = fadeIn3 * shAlpha;
+                sCtx.fillStyle = 'rgba(15, 33, 80, 0.88)';
+                sCtx.beginPath();
+                sCtx.roundRect(sW * 0.5 - 122, wy + wh * 0.36, 244, 52, 12);
+                sCtx.fill();
+                sCtx.strokeStyle = '#F0C23B';
+                sCtx.lineWidth = 1.5;
+                sCtx.stroke();
+                sCtx.fillStyle = '#FFFFFF';
+                sCtx.font = '700 14px "Plus Jakarta Sans", sans-serif';
+                sCtx.textAlign = 'center';
+                sCtx.fillText('An toàn sơn xe & cần gạt', sW * 0.5, wy + wh * 0.36 + 31);
+              }
+              sCtx.restore();
+            }
+          };
+
+          var updateStoryUI = function (p) {
+            if (storyFill) storyFill.style.width = Math.round(p * 100) + '%';
+            var activeIdx = p < 0.34 ? 0 : (p < 0.68 ? 1 : 2);
+            chCopies.forEach(function (el, idx) {
+              if (!el) return;
+              if (idx === activeIdx) {
+                el.classList.remove('hidden');
+                el.classList.add('flex');
+              } else {
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+              }
+            });
+            if (storyFinalCta) {
+              if (p >= 0.82) {
+                storyFinalCta.classList.remove('hidden');
+                storyFinalCta.classList.add('flex');
+              } else {
+                storyFinalCta.classList.add('hidden');
+                storyFinalCta.classList.remove('flex');
+              }
+            }
+            stepBtns.forEach(function (btn, idx) {
+              var dot = btn.querySelector('span');
+              if (idx === activeIdx) {
+                btn.classList.add('bg-navy', 'text-surface');
+                btn.classList.remove('bg-surface', 'text-ink-2', 'border', 'border-line');
+                if (dot) { dot.classList.add('bg-cinema-gold'); dot.classList.remove('bg-cinema-cobalt/35'); }
+              } else {
+                btn.classList.remove('bg-navy', 'text-surface');
+                btn.classList.add('bg-surface', 'text-ink-2', 'border', 'border-line');
+                if (dot) { dot.classList.remove('bg-cinema-gold'); dot.classList.add('bg-cinema-cobalt/35'); }
+              }
+            });
+          };
+
+          var storyFallback = document.getElementById('story-static-fallback');
+          if (!window.gsap || !window.ScrollTrigger) {
+            storyWrapper.classList.add('hidden');
+            if (storyFallback) storyFallback.classList.remove('hidden');
+          } else {
+            renderStoryFrame(0);
+            updateStoryUI(0);
+            gsap.registerPlugin(ScrollTrigger);
+
+            var syncStickyProgress = function () {
+              var rect = storyWrapper.getBoundingClientRect();
+              var scrollable = Math.max(rect.height - window.innerHeight, 1);
+              var p = clamp01(-rect.top / scrollable);
+              renderStoryFrame(p);
+              updateStoryUI(p);
+            };
+
+            var storyST = ScrollTrigger.create({
+              trigger: storyWrapper,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: true,
+              onUpdate: function (self) {
+                renderStoryFrame(self.progress);
+                updateStoryUI(self.progress);
+              }
+            });
+
+            var rafPending = false;
+            window.addEventListener('scroll', function () {
+              if (!rafPending) {
+                rafPending = true;
+                requestAnimationFrame(function () {
+                  rafPending = false;
+                  syncStickyProgress();
+                });
+              }
+            }, { passive: true });
+
+            stepBtns.forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                var targetP = parseFloat(btn.getAttribute('data-story-jump') || '0');
+                var rect = storyWrapper.getBoundingClientRect();
+                var wrapperTop = window.scrollY + rect.top;
+                var scrollable = Math.max(rect.height - window.innerHeight, 1);
+                var targetScroll = wrapperTop + scrollable * targetP;
+                window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+              });
+            });
+
+            if (document.fonts && document.fonts.ready) {
+              document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+            }
+            setTimeout(function () { ScrollTrigger.refresh(); }, 350);
+          }
+        }
+      });
+
+      // 9. Order form
+      var form = document.getElementById('cinema-order-form');
+      var input = document.getElementById('cinema-phone');
+      var feedback = document.getElementById('cinema-order-feedback');
+      if (form && input && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var val = input.value.trim();
+          if (!val) return;
+          feedback.textContent = 'Đã tiếp nhận số ' + val + '. VINALSTAR sẽ liên hệ xác nhận trong ít phút.';
+          feedback.classList.remove('hidden');
+          input.value = '';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,8 @@
+{
+  "name": "VINALSTAR — Sạch bóng kính lái mọi cơn mưa",
+  "description": "Trải nghiệm công nghệ viên sủi rửa kính lái VINALSTAR chuẩn sinh học — 1 viên 4g pha 4 lít nước, hòa tan trong 5 giây, sạch bóng kính lái mọi cơn mưa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
